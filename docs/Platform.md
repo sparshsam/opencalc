@@ -20,6 +20,13 @@
   calculator column scrolls.
 - **Text scaling:** `-webkit-text-size-adjust: 100%`, no user-scalable disabling.
   Keys and sheets scale with viewport units and clamp fonts.
+- **Reduced motion:** `prefers-reduced-motion: reduce` removes sheet/banner entrances
+  and the validation shake entirely, removes press scale and switch travel, collapses
+  durations to `--motion-instant`, and keeps pressed colour feedback and all
+  mathematics. `prefers-contrast: more` and `prefers-reduced-transparency: reduce`
+  apply stronger palettes and opaque scrims where supported.
+- **Startup theme:** `theme-init.js` applies the stored or system theme before first
+  paint, so light-theme users never see a dark flash.
 - **Haptics:** **iPhone Safari and installed iOS PWAs do not expose the Vibration
   API.** `detectCapabilities()` reports `vibration: false` on every iOS browser and the
   Settings sheet shows an explanatory note instead of a toggle. The tactile experience is
@@ -27,7 +34,9 @@
   `src/platform/feedback.ts` is the deliberate adapter seam for a future native iOS
   haptic engine (e.g. CoreHaptics).
 - **Audio:** Web Audio is created lazily inside the first user gesture; audio stays off
-  until enabled. If the OS silences audio the calculator is unaffected.
+  until enabled (Settings → Key sounds, off by default). Clicks are synthesized and
+  monophonic: rapid input releases the previous voice so sounds never stack. If the OS
+  silences audio or Web Audio is unavailable the calculator is unaffected.
 - **Offline:** after the first load the shell is precached. iOS may evict caches under
   storage pressure; reopening online restores them. The About section offers "Clear
   cache" to reset the offline store.
@@ -76,13 +85,25 @@ without breaking calculation.
 
 ## PWA lifecycle
 
-1. Load → `watchForUpdates` registers `/sw.js` in production only.
+1. Load → `theme-init.js` sets the palette before paint; `watchForUpdates` registers
+   `/sw.js` in production only (the worker precaches 20 files including the startup
+   script).
 2. New worker installs: precaches the new versioned file list, then `skipWaiting()`.
 3. Activate: `clients.claim()`, delete old `opencalc-*` caches.
 4. Existing page receives `controllerchange`. If it was already controlled by an older
    worker, the app shows an **Update ready** banner; tapping **Reload** refreshes.
    Calculations are never interrupted automatically.
 5. The first-ever install does not show a banner (no previous controller).
+
+## Installed-application behaviour
+
+- Install guidance is shown in Settings only while running outside standalone mode; if
+  the app is already installed (`display-mode: standalone`), the row is hidden
+  (`EXP-W22`).
+- Theme switching suppresses transitions across the palette paint and restores them on
+  the next frame; rapid switching cannot leave the app stuck without transitions.
+- Error feedback (message + colour + one 360 ms shake) is identical in browser and
+  installed contexts and never relies on motion alone.
 
 ## Future native platforms
 

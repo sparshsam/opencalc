@@ -1,6 +1,6 @@
 {
   "name": "opencalc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -21,7 +21,9 @@
     "prebuild": "node scripts/licenses.mjs",
     "icons": "node scripts/generate-icons.js",
     "contrast": "node scripts/contrast.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "recordings": "node scripts/capture-interactions.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "6.0.2",

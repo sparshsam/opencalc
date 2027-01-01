@@ -23,12 +23,14 @@ preview deployments behind Vercel Authentication (preview-only protection).
 `scripts/shell.mjs`:
 
 1. `vite build` emits hashed JS/CSS/fonts and copies `public/` (icons, manifest, robots,
-   licences, `icon.svg`).
+   licences, `icon.svg`, `theme-init.js`).
 2. `shell.mjs` preloads the two Latin Geist faces in `dist/index.html`.
 3. `shell.mjs` hashes `scripts/sw.js` plus every built file into
-   `opencalc-v<version>-<16 hex>` and writes `dist/sw.js` precaching all of them.
-4. The gzip shell budget is enforced at **200,000 bytes** (current build: 194,682 bytes
-   excluding `sw.js`; over budget fails the build).
+   `opencalc-v<version>-<16 hex>` and writes `dist/sw.js` precaching all of them
+   (v0.1.1: 20 files including `/theme-init.js`).
+4. The gzip shell budget is enforced at **200,000 bytes** (v0.1.1 build: 196,138 bytes
+   excluding `sw.js`; v0.1.0 was 194,682 reported / 194,756 local; over budget fails
+   the build).
 
 ## Headers (`vercel.json`)
 

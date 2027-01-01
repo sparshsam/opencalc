@@ -66,3 +66,57 @@ this file remains as the delivery history.
 Read `AGENTS.md` (identical to `CLAUDE.md`), run `npm run check`, then `npm run e2e`.
 Outstanding work is the owner acceptance checklist in `docs/Release.md`; any code
 findings become a `v0.1.x` patch release.
+
+---
+
+# v0.1.1 — Kovina design compliance and refinement (2027-01-01)
+
+## Baseline verified before changes
+
+- Repository clean at `33cbe39830f87a3d6e9dbecb016ae548532746e6` (`main`, tag `v0.1.0`).
+- `npm run check` green: 211 Vitest tests, 36 contrast checks, shell 194,756 gzip bytes
+  (v0.1.0 report recorded 194,682), PWA verification; `npm run e2e` Chromium 32/32,
+  Firefox 29 passed / 3 skipped. Live production v0.1.0 public 200.
+- Before screenshots captured to `docs/screenshots/v0.1.0/` at 2× density.
+
+## Standards retrieved
+
+- Published canonical `sparshsam/kovina` `origin/main` (`39670fd`): standards **v1.2.0**.
+- Local worktree branch `standards/design-experience-1.3` (`6109b79`), **unpublished**:
+  draft **v1.3.0** adding `EXPERIENCE_STANDARD.md` (eight disciplines), `MOTION_INTERACTION_STANDARD.md`,
+  `EXPERIENCE_GOVERNANCE.md`, `EXPERIENCE_REGRESSION_TESTING.md`, PWA §13, Accessibility §8,
+  Performance §4. Not modified; not claimed as published compliance.
+
+## Audit and changes
+
+- Compliance matrix: `docs/Compliance.md` (D1–D8, prohibitions scan, N/A list, exceptions, pending tiers).
+- Experience direction: `docs/experience/direction.md`; record `.kovina/experience.json` (L1);
+  acceptance record `docs/experience/acceptance-2027-01.md` (unavailable device/owner tiers carry procedures).
+- Motion: canonical tokens in `tokens.css`; press 0.97/150 ms on all controls; sheet/banner
+  entrances 0.97/opacity 0; 360 ms validation shake only on rejected submissions (remount per pulse);
+  `.theme-switching` suppression with paint-boundary removal; reduced-motion removes entrances/shake/
+  scale; `prefers-contrast: more` + `prefers-reduced-transparency: reduce`; startup `theme-init.js`
+  prevents flash. No literal durations in component CSS.
+- Sound: monophonic limiter (~12 ms release of previous voice); lazy gesture-unlocked AudioContext preserved.
+- Presence: install guidance hidden when installed (EXP-W22).
+- Evidence: `scripts/capture-screenshots.mjs` (9 views, 2×), `docs/screenshots/` refreshed,
+  `docs/screenshots/v0.1.0/` baseline, `scripts/capture-interactions.mjs` → `docs/media/` (4 clips).
+  Pixel diff after vs baseline: standard/scientific/desktop/small/landscape/settings **0.0000%**;
+  history 0.14% (timestamp text only).
+- Tests added: motion 12, theme-init 3, feedback 7, UI +3, e2e motion 7. Contrast script extended
+  to four palettes (72 checks).
+
+## Final verification snapshot (pre-release)
+
+- `npm run check` green: 236 Vitest tests in 9 files, 72 contrast checks, build + PWA verify,
+  shell **196,138 gzip bytes** excluding `sw.js` (budget 200,000).
+- Local e2e: Chromium 38/38; Firefox 36 passed / 2 skipped (synthetic paste). WebKit executed in CI.
+- `npm audit`: 0 vulnerabilities. No dependency changes.
+- Engine, precision, reducer semantics and persistence unchanged; no new dependencies.
+
+## Release
+
+- Branch `feat/v0.1.1-design-refinement` → PR → CI `verify` → merge → Vercel production
+  re-verified → tag `v0.1.1` → GitHub release.
+- Pending owner: physical iPhone acceptance for v0.1.1 (checklist in `docs/Release.md`);
+  custom domain `calc.kovina.org` remains deliberately unconfigured.
