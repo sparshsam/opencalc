@@ -269,15 +269,20 @@ export function SettingsPanel({
             <dd>Kovina</dd>
           </div>
         </dl>
-        <div className="field-row">
-          <div className="field-text">
-            <span className="field-name">Install on iPhone</span>
-            <span className="field-hint">
-              Open OpenCalc in Safari, tap Share, then Add to Home Screen. It works offline after
-              the first visit.
-            </span>
+        {capabilities.standalone ? null : (
+          <div className="field-row">
+            <div className="field-text">
+              <span className="field-name">
+                {capabilities.ios ? "Install on iPhone" : "Install OpenCalc"}
+              </span>
+              <span className="field-hint">
+                {capabilities.ios
+                  ? "Open OpenCalc in Safari, tap Share, then Add to Home Screen. It works offline after the first visit."
+                  : "On iPhone, open OpenCalc in Safari, tap Share, then Add to Home Screen. On desktop, use your browser's install option."}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
         <div className="field-row">
           <div className="field-text">
             <span className="field-name">Offline data</span>

@@ -36,6 +36,7 @@ for (const needle of [
   'rel="apple-touch-icon"',
   'rel="preload"',
   'type="module"',
+  'src="/theme-init.js"',
 ]) {
   assert.ok(html.includes(needle), `index.html is missing ${needle}`);
 }
@@ -49,8 +50,23 @@ assert.match(sw, /^const version="opencalc-v\d+\.\d+\.\d+-[0-9a-f]{16}",files=\[
 assert.ok(sw.includes("skipWaiting") && sw.includes("clients.claim"));
 assert.ok(sw.includes('path.startsWith("opencalc-")') || sw.includes('startsWith("opencalc-")'));
 
+assert.ok(
+  html.indexOf('src="/theme-init.js"') < html.indexOf("</head>"),
+  "theme-init.js must load in <head> before first paint",
+);
+const themeInit = read("dist/theme-init.js", "utf8");
+assert.ok(
+  themeInit.includes("opencalc.settings.v1") && themeInit.includes("prefers-color-scheme: light"),
+  "theme-init.js must resolve the stored and system theme",
+);
+assert.ok(
+  !themeInit.includes("http://") && !themeInit.includes("https://"),
+  "theme-init.js must stay local",
+);
+
 const required = [
   "/index.html",
+  "/theme-init.js",
   "/manifest.webmanifest",
   "/favicon.ico",
   "/favicon-16x16.png",
