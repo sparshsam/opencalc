@@ -165,7 +165,24 @@ function appendNumber(state: CalcState, text: string): ReducerResult {
 
 function appendValue(state: CalcState, token: Token): ReducerResult {
   const tokens = withValueBoundary([...state.tokens, token]);
-  return { state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null }, events: ["function"] };
+  return {
+    state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null },
+    events: ["function"],
+  };
+}
+
+/**
+ * A function key inserts the function AND a real opening-parenthesis token.
+ * The display shows "sin(" in both cases, but without the token the parser
+ * would read `sin π ÷ 2` as `(sin π) ÷ 2` instead of `sin(π ÷ 2)`.
+ */
+function appendFunction(state: CalcState, name: FnName): ReducerResult {
+  const tokens = withValueBoundary([...state.tokens, { type: "fn", name }, { type: "lparen" }]);
+  if (tokens.length > MAX_TOKENS) return { state, events: [] };
+  return {
+    state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null },
+    events: ["function"],
+  };
 }
 
 function appendOperator(state: CalcState, op: BinaryOp): ReducerResult {
@@ -201,7 +218,10 @@ function appendOperator(state: CalcState, op: BinaryOp): ReducerResult {
   }
   if (tokens.length >= MAX_TOKENS) return { state, events: [] };
   tokens.push({ type: "op", op });
-  return { state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null }, events: ["operator"] };
+  return {
+    state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null },
+    events: ["operator"],
+  };
 }
 
 function appendPostfix(state: CalcState, op: PostfixKind): ReducerResult {
@@ -209,7 +229,10 @@ function appendPostfix(state: CalcState, op: PostfixKind): ReducerResult {
   if (!tokenCountsAsValue(last(tokens))) return { state, events: [] };
   if (tokens.length >= MAX_TOKENS) return { state, events: [] };
   tokens.push({ type: "postfix", kind: op });
-  return { state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null }, events: ["operator"] };
+  return {
+    state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null },
+    events: ["operator"],
+  };
 }
 
 function negate(state: CalcState): ReducerResult {
@@ -229,7 +252,10 @@ function negate(state: CalcState): ReducerResult {
     } else {
       tokens.splice(tokens.length - 1, 0, { type: "neg" });
     }
-    return { state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null }, events: ["operator"] };
+    return {
+      state: { ...state, tokens, error: null, evaluated: false, result: null, resultPlain: null },
+      events: ["operator"],
+    };
   }
   if (previous.type === "neg") {
     tokens.pop();
@@ -267,7 +293,14 @@ function clear(state: CalcState): ReducerResult {
   if (state.tokens.length > 0 || state.error) {
     // "C": clear the expression, keep memory, answer and repeat history.
     return {
-      state: { ...state, tokens: [], error: null, result: null, resultPlain: null, evaluated: false },
+      state: {
+        ...state,
+        tokens: [],
+        error: null,
+        result: null,
+        resultPlain: null,
+        evaluated: false,
+      },
       events: ["clear"],
     };
   }
@@ -290,9 +323,22 @@ function clear(state: CalcState): ReducerResult {
 function equals(state: CalcState, context: ReducerContext): ReducerResult {
   if (state.evaluated) {
     if (!state.repeat || state.answer === null) return { state, events: [] };
-    const outcome = repeatOperation(state.repeat, new Decimal(state.answer), formatFor(state, context));
+    const outcome = repeatOperation(
+      state.repeat,
+      new Decimal(state.answer),
+      formatFor(state, context),
+    );
     if (!outcome.ok) {
-      return { state: { ...state, error: outcome.error.message, result: null, resultPlain: null, evaluated: false }, events: ["error"] };
+      return {
+        state: {
+          ...state,
+          error: outcome.error.message,
+          result: null,
+          resultPlain: null,
+          evaluated: false,
+        },
+        events: ["error"],
+      };
     }
     return {
       state: {
@@ -318,7 +364,16 @@ function equals(state: CalcState, context: ReducerContext): ReducerResult {
   }
   const outcome = calculateTokens(state.tokens, formatFor(state, context));
   if (!outcome.ok) {
-    return { state: { ...state, error: outcome.error.message, result: null, resultPlain: null, evaluated: false }, events: ["error"] };
+    return {
+      state: {
+        ...state,
+        error: outcome.error.message,
+        result: null,
+        resultPlain: null,
+        evaluated: false,
+      },
+      events: ["error"],
+    };
   }
   return {
     state: {
@@ -420,7 +475,14 @@ function insertValue(state: CalcState, text: string, context: ReducerContext): R
   next.push(numberToken);
   if (next.length > MAX_TOKENS) return { state, events: [] };
   return {
-    state: { ...base, tokens: next, error: null, evaluated: false, result: null, resultPlain: null },
+    state: {
+      ...base,
+      tokens: next,
+      error: null,
+      evaluated: false,
+      result: null,
+      resultPlain: null,
+    },
     events: ["function"],
   };
 }
@@ -465,7 +527,7 @@ export function press(state: CalcState, key: CalcKey, context: ReducerContext): 
     }
     case "function": {
       const base = state.evaluated ? resetForFreshEntry(state) : state;
-      return appendValue(base, { type: "fn", name: key.name });
+      return appendFunction(base, key.name);
     }
     case "constant": {
       const base = state.evaluated ? resetForFreshEntry(state) : state;
@@ -520,7 +582,10 @@ export function press(state: CalcState, key: CalcKey, context: ReducerContext): 
     case "setMode":
       return { state: { ...state, mode: key.mode, inverse: false }, events: ["mode"] };
     case "toggleAngle":
-      return { state: { ...state, angleUnit: state.angleUnit === "deg" ? "rad" : "deg" }, events: ["mode"] };
+      return {
+        state: { ...state, angleUnit: state.angleUnit === "deg" ? "rad" : "deg" },
+        events: ["mode"],
+      };
     case "toggleInverse":
       return { state: { ...state, inverse: !state.inverse }, events: ["mode"] };
   }

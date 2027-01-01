@@ -93,11 +93,17 @@ export function ExpressionTokens({
   readonly decimalSeparator?: "." | ",";
 }): ReactNode {
   const nodes: ReactNode[] = [];
-  tokens.forEach((token, index) => {
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    if (!token) continue;
     const key = `${index}-${token.type}`;
     switch (token.type) {
       case "num":
-        nodes.push(<span key={key}>{decimalSeparator === "." ? token.text : token.text.replace(".", decimalSeparator)}</span>);
+        nodes.push(
+          <span key={key}>
+            {decimalSeparator === "." ? token.text : token.text.replace(".", decimalSeparator)}
+          </span>,
+        );
         break;
       case "op":
         if (token.op === "root") {
@@ -127,19 +133,19 @@ export function ExpressionTokens({
           nodes.push(
             <span key={key}>
               {token.name.slice(1)}
-              <sup>−1</sup>(
+              <sup>−1</sup>
             </span>,
           );
         } else if (token.name === "sqrt") {
-          nodes.push(<span key={key}>√(</span>);
+          nodes.push(<span key={key}>√</span>);
         } else if (token.name === "cbrt") {
           nodes.push(
             <span key={key}>
-              <sup>3</sup>√(
+              <sup>3</sup>√
             </span>,
           );
         } else {
-          nodes.push(<span key={key}>{token.name}(</span>);
+          nodes.push(<span key={key}>{token.name}</span>);
         }
         break;
       case "const":
@@ -171,11 +177,23 @@ export function ExpressionTokens({
         nodes.push(<span key={key}>−</span>);
         break;
     }
-  });
+  }
   return <>{nodes}</>;
 }
 
 /** Plain-text form of the expression for labels and copying. */
-export function expressionText(tokens: readonly Token[], decimalSeparator: "." | "," = "."): string {
+export function expressionText(
+  tokens: readonly Token[],
+  decimalSeparator: "." | "," = ".",
+): string {
   return renderTokens(tokens, decimalSeparator);
+}
+
+export function RestoreIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4.5 7.5h7.2a4.3 4.3 0 0 1 0 8.6H8" />
+      <path d="M7 4.9L4.4 7.5 7 10.1" />
+    </svg>
+  );
 }

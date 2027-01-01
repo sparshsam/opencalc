@@ -157,7 +157,13 @@ describe("percentages", () => {
 
 describe("parentheses", () => {
   it("opens and closes intelligently", () => {
-    let state = run(createInitialState(), [{ kind: "paren" }, ...digits("2"), op("+"), ...digits("3"), { kind: "paren" }]);
+    let state = run(createInitialState(), [
+      { kind: "paren" },
+      ...digits("2"),
+      op("+"),
+      ...digits("3"),
+      { kind: "paren" },
+    ]);
     expect(expressionText(state)).toBe("(2 + 3)");
     state = run(state, [op("*"), ...digits("4"), equals]);
     expect(state.result).toBe("20");
@@ -186,7 +192,7 @@ describe("negate", () => {
   });
 
   it("signs a constant", () => {
-    let state = run(createInitialState(), [{ kind: "constant", name: "pi" }, negate]);
+    const state = run(createInitialState(), [{ kind: "constant", name: "pi" }, negate]);
     expect(expressionText(state)).toBe("−π");
   });
 
@@ -210,6 +216,8 @@ describe("backspace and clear", () => {
     let state = run(type("2"), [{ kind: "function", name: "sin" }, ...digits("30")]);
     state = run(state, [backspace, backspace]);
     expect(expressionText(state)).toBe("2 × sin(");
+    state = run(state, [backspace]);
+    expect(expressionText(state)).toBe("2 × sin");
     state = run(state, [backspace, backspace]);
     expect(expressionText(state)).toBe("2");
   });
@@ -250,7 +258,11 @@ describe("backspace and clear", () => {
 
 describe("scientific keys", () => {
   it("inserts a function with its opening parenthesis", () => {
-    let state = run(createInitialState(), [{ kind: "function", name: "sin" }, ...digits("30"), equals]);
+    const state = run(createInitialState(), [
+      { kind: "function", name: "sin" },
+      ...digits("30"),
+      equals,
+    ]);
     expect(expressionText(state)).toBe("sin(30");
     expect(state.result).toBe("0.5");
   });
@@ -265,7 +277,7 @@ describe("scientific keys", () => {
   });
 
   it("inserts a power operator", () => {
-    let state = run(type("2"), [op("^"), ...digits("10"), equals]);
+    const state = run(type("2"), [op("^"), ...digits("10"), equals]);
     expect(expressionText(state)).toBe("2^10");
     expect(state.result).toBe("1024");
   });
@@ -279,7 +291,10 @@ describe("scientific keys", () => {
 });
 
 describe("memory", () => {
-  const memory = (operation: "mc" | "mr" | "m+" | "m-" | "ms"): CalcKey => ({ kind: "memory", op: operation });
+  const memory = (operation: "mc" | "mr" | "m+" | "m-" | "ms"): CalcKey => ({
+    kind: "memory",
+    op: operation,
+  });
 
   it("stores, recalls, accumulates and clears", () => {
     let state = run(type("12"), [memory("ms")]);
@@ -361,8 +376,14 @@ describe("feedback events", () => {
 
 describe("token rendering", () => {
   it("renders superscripts and inverse functions", () => {
-    expect(renderTokens([{ type: "num", text: "5" }, { type: "postfix", kind: "inverse" }])).toBe("5⁻¹");
-    expect(renderTokens([{ type: "fn", name: "asin" }])).toBe("sin⁻¹(");
-    expect(renderTokens([{ type: "fn", name: "cbrt" }])).toBe("∛(");
+    expect(
+      renderTokens([
+        { type: "num", text: "5" },
+        { type: "postfix", kind: "inverse" },
+      ]),
+    ).toBe("5⁻¹");
+    expect(renderTokens([{ type: "fn", name: "asin" }])).toBe("sin⁻¹");
+    expect(renderTokens([{ type: "fn", name: "cbrt" }])).toBe("∛");
+    expect(renderTokens([{ type: "fn", name: "asin" }, { type: "lparen" }])).toBe("sin⁻¹(");
   });
 });

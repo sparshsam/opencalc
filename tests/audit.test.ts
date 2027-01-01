@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { calculateText, formatValue, repeatOperation, tokenizeText, type CalculateOptions } from "../src/engine";
+import {
+  calculateText,
+  formatValue,
+  repeatOperation,
+  tokenizeText,
+  type CalculateOptions,
+} from "../src/engine";
 
 /**
  * Mathematical correctness audit regressions. Every test here guards a
@@ -28,7 +34,9 @@ describe("audit: exact cancellation is preserved", () => {
     // Before the fix, the cancellation floor was applied even when both
     // operands were exact, zeroing this legitimate result.
     expect(display("1e33 + 1 - 1e33")).toBe("1");
-    expect(display("1000000000000000000000000000000000 + 1 - 1000000000000000000000000000000000")).toBe("1");
+    expect(
+      display("1000000000000000000000000000000000 + 1 - 1000000000000000000000000000000000"),
+    ).toBe("1");
     expect(display("1e30 + 1 - 1e30")).toBe("1");
     expect(display("1234567890123456789 + 1 - 1234567890123456789")).toBe("1");
   });
@@ -217,5 +225,53 @@ describe("audit: repeated equals", () => {
     }
     // 3.1 + 10 × 0.1 = 4.1 exactly in decimal arithmetic.
     expect(formatValue(value).display).toBe("4.1");
+  });
+});
+
+describe("audit: keypad function scope (regression)", () => {
+  it("sin pressed on the keypad takes the whole following expression", async () => {
+    const { createInitialState, press, expressionText } = await import("../src/state/calculator");
+    const context = {
+      format: {
+        angleUnit: "rad" as const,
+        grouping: "none" as const,
+        decimalSeparator: "." as const,
+      },
+    };
+    const keys = [
+      { kind: "function", name: "sin" } as const,
+      { kind: "constant", name: "pi" } as const,
+      { kind: "operator", op: "/" } as const,
+      { kind: "digit", value: "2" } as const,
+      { kind: "equals" } as const,
+    ];
+    let state = createInitialState({ angleUnit: "rad" });
+    for (const key of keys) state = press(state, key, context).state;
+    // Before the fix this evaluated (sin π) ÷ 2 = 0 while displaying "sin(π ÷ 2)".
+    expect(expressionText(state)).toBe("sin(π ÷ 2");
+    expect(state.result).toBe("1");
+  });
+
+  it("keeps a closing parenthesis key working after a function", async () => {
+    const { createInitialState, press } = await import("../src/state/calculator");
+    const context = {
+      format: {
+        angleUnit: "deg" as const,
+        grouping: "none" as const,
+        decimalSeparator: "." as const,
+      },
+    };
+    const keys = [
+      { kind: "function", name: "sin" } as const,
+      { kind: "digit", value: "3" } as const,
+      { kind: "digit", value: "0" } as const,
+      { kind: "paren" } as const,
+      { kind: "operator", op: "+" } as const,
+      { kind: "digit", value: "1" } as const,
+      { kind: "equals" } as const,
+    ];
+    let state = createInitialState();
+    for (const key of keys) state = press(state, key, context).state;
+    expect(state.result).toBe("1.5");
   });
 });

@@ -6,18 +6,7 @@
 export type BinaryOp = "+" | "-" | "*" | "/" | "^" | "root" | "mod";
 
 export type FnName =
-  | "sin"
-  | "cos"
-  | "tan"
-  | "asin"
-  | "acos"
-  | "atan"
-  | "ln"
-  | "log"
-  | "sqrt"
-  | "cbrt"
-  | "abs"
-  | "exp";
+  "sin" | "cos" | "tan" | "asin" | "acos" | "atan" | "ln" | "log" | "sqrt" | "cbrt" | "abs" | "exp";
 
 export type ConstName = "pi" | "e";
 
@@ -47,19 +36,22 @@ const OP_TEXT: Record<BinaryOp, string> = {
   mod: " mod ",
 };
 
+/* Function names only: the opening parenthesis is always a real lparen token
+   (inserted by the keypad, present in lexed text), so the displayed
+   expression and the parsed expression are the same thing. */
 const FN_TEXT: Record<FnName, string> = {
-  sin: "sin(",
-  cos: "cos(",
-  tan: "tan(",
-  asin: "sin⁻¹(",
-  acos: "cos⁻¹(",
-  atan: "tan⁻¹(",
-  ln: "ln(",
-  log: "log(",
-  sqrt: "√(",
-  cbrt: "∛(",
-  abs: "abs(",
-  exp: "exp(",
+  sin: "sin",
+  cos: "cos",
+  tan: "tan",
+  asin: "sin⁻¹",
+  acos: "cos⁻¹",
+  atan: "tan⁻¹",
+  ln: "ln",
+  log: "log",
+  sqrt: "√",
+  cbrt: "∛",
+  abs: "abs",
+  exp: "exp",
 };
 
 const CONST_TEXT: Record<ConstName, string> = { pi: "π", e: "e" };

@@ -115,7 +115,9 @@ button {
   height: 44px;
   border-radius: 14px;
   color: var(--text-secondary);
-  transition: background-color var(--dur-press) var(--ease), color var(--dur-press) var(--ease);
+  transition:
+    background-color var(--dur-press) var(--ease),
+    color var(--dur-press) var(--ease);
 }
 
 .icon-button:hover {
@@ -217,7 +219,7 @@ button {
   justify-content: flex-end;
   font: 500 clamp(17px, 4.4vw, 21px) / 1.5 var(--font-numeric);
   color: var(--text-secondary);
-  white-space: nowrap;
+  white-space: pre;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -912,4 +914,44 @@ dialog.sheet::backdrop {
   .key-accent {
     font-size: clamp(21px, 5.4vw, 25px);
   }
+}
+
+/* -------------------------------------------------- UI completion details */
+
+.pad-sci {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Never shrink below its rows: overflowing rows would paint underneath the
+     standard keypad. The calculator column scrolls instead. */
+  flex: 0 0 auto;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.key-sci sup {
+  font-size: 0.74em;
+  vertical-align: 0.55em;
+}
+
+.key-wide {
+  grid-column: 1 / -1;
+  min-height: var(--key-min);
+}
+
+.key > svg {
+  width: 26px;
+  height: 26px;
+}
+
+.history-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-calculation:hover .history-result {
+  color: var(--accent);
+}
+
+.expression[data-empty="true"] {
+  visibility: hidden;
 }
