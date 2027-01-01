@@ -38,7 +38,8 @@ export function formatValue(value: Decimal, options: FormatOptions = {}): Format
   if (exponent >= EXPONENT_POSITIVE_LIMIT || exponent <= EXPONENT_NEGATIVE_LIMIT) {
     const plain = rounded.toExponential();
     const [mantissa, exp] = plain.split("e");
-    return { display: `${mantissa}e${exp}`, plain };
+    const displayMantissa = mantissa?.startsWith("-") ? `−${mantissa.slice(1)}` : mantissa;
+    return { display: `${displayMantissa}e${exp}`, plain };
   }
 
   const plain = trimFraction(rounded.toFixed());

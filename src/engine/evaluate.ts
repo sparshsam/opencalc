@@ -270,12 +270,16 @@ function evaluateNode(node: Node, options: EvalOptions): Value {
       let rhs: Decimal;
       let rhsError: Decimal;
       if (right.percent) {
-        const scaled = (op === "+" || op === "-") ? right.value.div(HUNDRED).times(base) : right.value.div(HUNDRED);
+        const hundredth = right.value.div(HUNDRED);
+        const scaled = (op === "+" || op === "-") ? hundredth.times(base) : hundredth;
         rhs = scaled;
+        // The percentage scaling is itself a rounded computation, so it always
+        // contributes a relative floor even when its inputs are exact.
+        const scalingFloor = scaled.abs().times(ROUND_FLOOR);
         rhsError =
           op === "+" || op === "-"
-            ? right.error.div(HUNDRED).times(base.abs()).plus(right.value.div(HUNDRED).times(baseError))
-            : right.error.div(HUNDRED);
+            ? right.error.div(HUNDRED).times(base.abs()).plus(hundredth.times(baseError)).plus(scalingFloor)
+            : right.error.div(HUNDRED).plus(scalingFloor);
       } else {
         rhs = right.value;
         rhsError = right.error;
@@ -285,8 +289,21 @@ function evaluateNode(node: Node, options: EvalOptions): Value {
       switch (op) {
         case "+":
         case "-": {
-          const cancellationFloor = Decimal.max(base.abs(), rhs.abs()).times(ROUND_FLOOR);
-          error = baseError.plus(rhsError).plus(cancellationFloor);
+          // Exact operands whose sum or difference needs no rounding carry no
+          // error at all: 1e33 + 1 − 1e33 is exactly 1. Only when the
+          // operation actually rounded do we apply the cancellation floor.
+          const exact =
+            baseError.isZero() &&
+            rhsError.isZero() &&
+            (op === "+"
+              ? value.minus(base).equals(rhs) && value.minus(rhs).equals(base)
+              : base.minus(value).equals(rhs) && value.plus(rhs).equals(base));
+          if (exact) {
+            error = ZERO;
+          } else {
+            const cancellationFloor = Decimal.max(base.abs(), rhs.abs()).times(ROUND_FLOOR);
+            error = baseError.plus(rhsError).plus(cancellationFloor);
+          }
           break;
         }
         case "*":
