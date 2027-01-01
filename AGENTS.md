@@ -10,7 +10,8 @@ byte-identical to `CLAUDE.md`.**
 
 ## Current state — v0.1.0 release
 
-- **Version:** `0.1.0` (package.json, tag `v0.1.0`, GitHub release).
+- **Version:** `0.1.0` (package.json, tag `v0.1.0`), GitHub release
+  https://github.com/sparshsam/opencalc/releases/tag/v0.1.0.
 - **Production:** https://opencalc-nine.vercel.app/ — Vercel project `opencalc`
   (`prj_pCwuopoClv01XQx0ZeIy2ItVBmxt`), team `sparsh-sams-projects`
   (`team_yo1pKJ2giOUXt73HlPnKbkjb`), Git-linked to `github/sparshsam/opencalc`,
@@ -192,6 +193,10 @@ distinction between emulation and physical-device testing.
   `docs/Release.md`.
 - Rollback: promote the previous production deployment in Vercel; see
   `docs/Deployment.md`.
+- Repository security (verified 2027-01-01): private vulnerability reporting enabled,
+  Dependabot alerts and security updates enabled, secret scanning and push protection
+  enabled, Actions default workflow permissions read-only. GitHub plan restrictions:
+  non-provider secret-scanning patterns and validity checks are not available.
 
 ## Known limitations and technical debt
 

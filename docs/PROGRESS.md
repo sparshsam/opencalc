@@ -50,8 +50,14 @@ this file remains as the delivery history.
   tests; screenshots Chromium-only). WebKit runs in CI (local host libs unavailable:
   requires `sudo`).
 - `npm audit`: 0 vulnerabilities.
-- Production: https://opencalc-nine.vercel.app/ — verified publicly, headers, SW,
-  manifest, offline; preview deployments protected by Vercel Authentication.
+- Production: https://opencalc-nine.vercel.app/ — verified publicly in a fresh
+  logged-out browser (headers, SW, manifest, calculations, offline reload, same-origin
+  requests only, zero console errors); deployment commit matches `main`; preview
+  deployments redirect to Vercel Authentication.
+- GitHub: Actions `verify` green on PR #1 (91 e2e passed / 5 expected skips, 0 flaky);
+  branch protection on `main` (required `verify` strict, enforce admins, no force
+  push/deletion, no review requirement); private vulnerability reporting, Dependabot
+  alerts/security updates, secret scanning and push protection enabled.
 - Pending owner: physical iPhone acceptance (`docs/Release.md`) and custom domain
   `calc.kovina.org` (not configured, by instruction).
 

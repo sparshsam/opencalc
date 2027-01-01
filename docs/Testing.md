@@ -83,6 +83,19 @@ Runs automatically at the end of `npm run check`. It asserts:
 - Numeric layout metrics: standard keypad fits without scrolling at 375×667, 390×844,
   393×852, 430×932, 360×800, 768×1024, 1280×800; scientific pad fits 390×844 and above.
 
+## Live production verification (2027-01-01)
+
+After the `v0.1.0` production deployment became Ready, a fresh unauthenticated browser
+context loaded https://opencalc-nine.vercel.app/: HTTP 200 with CSP, Permissions-Policy,
+Referrer-Policy, X-Frame-Options and HSTS headers applied; service worker registered and
+claimed the page; `2 + 3 = 5` and `200 + 10% = 220` evaluated; with the context set
+offline a reload started the app from cache and `6 × 7 = 42` still calculated; the
+manifest served standalone display with 192/512 icons; every network request went to
+`https://opencalc-nine.vercel.app` only; zero console errors. The deployment
+(`dpl_BXdMnBBLDMV4iCM92aPpc99oAtLg`) records `githubCommitSha`
+`419fb86760747b6043e68a8e815727c969c4be7d` on `main`. Preview deployments redirect
+(302) to Vercel Authentication; production is public.
+
 ## What is not automated
 
 - Physical iPhone instalment, safe-area edges, on-device performance and VoiceOver.
