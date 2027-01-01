@@ -5,7 +5,7 @@
   "archetype": "installed-pwa",
   "level": "L1",
   "standards_version": "1.2.0",
-  "design_basis": "Published Kovina standards v1.2.0 (origin/main 39670fd). The eight design disciplines and Motion & Interaction Standard were applied from the unpublished v1.3.0 draft branch (standards/design-experience-1.3 at 6109b79). Formal compliance with v1.3.0 is not claimed while it is unpublished.",
+  "design_basis": "Published Kovina standards v1.2.0 (origin/main 39670fd). The eight design disciplines and Motion & Interaction Standard were applied from the unpublished v1.3.0 draft branch (standards/design-experience-1.3 at 6109b79). Formal compliance with v1.3.0 is not claimed while it is unpublished. Closure re-check 2027-01-01 (v0.1.2): v1.3.0 still unpublished on origin; distinction retained.",
   "direction": "docs/experience/direction.md",
   "acceptance": "docs/experience/acceptance-2027-01.md",
   "motion": {
@@ -24,7 +24,7 @@
       "result": "unavailable",
       "tier": 2,
       "evidence": "docs/experience/acceptance-2027-01.md#environment",
-      "procedure": "On a physical iPhone: open https://opencalc-nine.vercel.app/ in Safari, Share > Add to Home Screen, launch from the Home Screen and exercise the calculator; record device and iOS version."
+      "procedure": "On a physical iPhone: open https://calc.kovina.org/ in Safari, Share > Add to Home Screen, launch from the Home Screen and exercise the calculator; record device and iOS version."
     },
     "EXP-A2": {
       "result": "unavailable",
@@ -173,5 +173,6 @@
       "rationale": "Added --motion-error: 360ms for the EXP-MD3 sequence and --motion-ease-linear for its step timing; recorded in src/styles/tokens.css and docs/experience/direction.md.",
       "review": "Engineering"
     }
-  ]
+  ],
+  "canonical_url": "https://calc.kovina.org/"
 }

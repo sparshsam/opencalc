@@ -2,20 +2,46 @@
 
 ## Production
 
-| Item                                          | Value                                                                    |
-| --------------------------------------------- | ------------------------------------------------------------------------ |
-| Live URL                                      | https://opencalc-nine.vercel.app/                                        |
-| Vercel project                                | `opencalc` (`prj_pCwuopoClv01XQx0ZeIy2ItVBmxt`)                          |
-| Vercel team                                   | `sparsh-sams-projects` (`team_yo1pKJ2giOUXt73HlPnKbkjb`, Hobby)          |
-| Git link                                      | `github/sparshsam/opencalc`, production branch `main`                    |
-| Framework                                     | Vite (install `npm ci`, build `npm run build`, output `dist`)            |
-| Node runtime                                  | 26.x (Vercel default; local/CI Node ≥ 24)                                |
-| Deployment protection                         | Vercel Authentication for **Preview only**; production is public         |
-| Custom domain                                 | **Not configured.** `calc.kovina.org` is reserved for after owner review |
-| Environment variables / functions / databases | None                                                                     |
+| Item                                          | Value                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| Canonical production URL                      | **https://calc.kovina.org/**                                     |
+| Vercel project                                | `opencalc` (`prj_pCwuopoClv01XQx0ZeIy2ItVBmxt`)                  |
+| Vercel team                                   | `sparsh-sams-projects` (`team_yo1pKJ2giOUXt73HlPnKbkjb`, Hobby)  |
+| Git link                                      | `github/sparshsam/opencalc`, production branch `main`            |
+| Framework                                     | Vite (install `npm ci`, build `npm run build`, output `dist`)    |
+| Node runtime                                  | 26.x (Vercel default; local/CI Node ≥ 24)                        |
+| Deployment protection                         | Vercel Authentication for **Preview only**; production is public |
+| Canonical custom domain                       | **https://calc.kovina.org/** (configured 2027-01-01; see below)  |
+| Environment variables / functions / databases | None                                                             |
 
 Pushing to `main` triggers a production deployment automatically. Pull requests get
 preview deployments behind Vercel Authentication (preview-only protection).
+
+### Canonical custom domain (`calc.kovina.org`)
+
+- Cloudflare DNS: **DNS-only CNAME** `calc.kovina.org` → `cname.vercel-dns.com`
+  (no proxy, TTL 300). This is the exact target Vercel requires for a subdomain on
+  Vercel DNS; no A/AAAA/TXT change was needed.
+- Attached to the existing `opencalc` Vercel project (`prj_pCwuopoClv01XQx0ZeIy2ItVBmxt`)
+  on 2027-01-01; `verified: true` immediately (no verification challenge).
+- TLS: Let's Encrypt certificate `CN=calc.kovina.org`, valid 2027-01-01 → 2027-04-01,
+  auto-renewed by Vercel. HTTP/2 + TLS 1.3; `http://` returns `308` to
+  `https://calc.kovina.org/`.
+- Production is public on the custom domain without Vercel Authentication (preview
+  deployments remain protected).
+- `opencalc-nine.vercel.app` (and the other Vercel aliases) continue to resolve as the
+  project's default Vercel URL, but **`https://calc.kovina.org/` is the canonical
+  origin**: it is declared in `index.html` (`rel="canonical"`, `og:url`), the README,
+  the manifest and the documentation. `scripts/verify.mjs` rejects any remote URL in
+  the shell other than this canonical origin.
+- Verified after attachment (logged-out fresh browser): HTTP 200 with CSP, HSTS,
+  Permissions-Policy, Referrer-Policy, nosniff and X-Frame-Options; service worker
+  scope `https://calc.kovina.org/`, script `https://calc.kovina.org/sw.js`, cache
+  `opencalc-v0.1.1-9edb13dbccda9596`; `2 + 3 = 5`; `200 + 10% = 220`; offline reload
+  `6 × 7 = 42`; manifest standalone with 192/512 icons (200); every request to
+  `https://calc.kovina.org`; zero console errors.
+- To re-add on a rebuilt project: `vercel domains add calc.kovina.org` (or add via the
+  Vercel dashboard) and point the CNAME at `cname.vercel-dns.com`.
 
 ## Build pipeline
 
@@ -50,9 +76,9 @@ form-action 'none'`
 ## Verification after deploying
 
 ```bash
-curl -sI https://opencalc-nine.vercel.app/            # 200, CSP + security headers
-curl -s  https://opencalc-nine.vercel.app/sw.js | head -c 120   # versioned worker
-curl -sI https://opencalc-nine.vercel.app/assets/<hashed>.js    # immutable cache
+curl -sI https://calc.kovina.org/            # 200, CSP + security headers
+curl -s  https://calc.kovina.org/sw.js | head -c 120   # versioned worker
+curl -sI https://calc.kovina.org/assets/<hashed>.js    # immutable cache
 ```
 
 Then in a browser: load the production URL logged out, verify calculations, manifest,

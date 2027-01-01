@@ -27,7 +27,7 @@
 <br>
 
 <p align="center">
-  <a href="https://opencalc-nine.vercel.app/"><img alt="Open OpenCalc" src="https://img.shields.io/badge/Open%20OpenCalc-0a8a1b?style=for-the-badge&logo=calculator&logoColor=white"></a>
+  <a href="https://calc.kovina.org/"><img alt="Open OpenCalc" src="https://img.shields.io/badge/Open%20OpenCalc-0a8a1b?style=for-the-badge&logo=calculator&logoColor=white"></a>
   &nbsp;
   <a href="https://github.com/sparshsam/opencalc/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/sparshsam/opencalc?style=for-the-badge&color=1a1b26"></a>
   &nbsp;
@@ -107,11 +107,11 @@
 
 ## Install on iPhone
 
-1. Open **https://opencalc-nine.vercel.app/** in Safari on your iPhone.
+1. Open **https://calc.kovina.org/** in Safari on your iPhone.
 2. Tap **Share** → **Add to Home Screen**.
 3. Open **OpenCalc** from the Home Screen — it runs standalone and offline after the first visit.
 
-> The future permanent address is `calc.kovina.org`; it will be configured only after owner review.
+> `https://calc.kovina.org/` is the canonical production address for OpenCalc.
 
 ---
 
@@ -227,7 +227,7 @@ steps in [docs/Release.md](docs/Release.md).
 
 | Platform                                   | Status                                                                                                |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| iPhone Safari — standalone Home Screen PWA | Primary target. Automated WebKit CI; **physical iPhone acceptance pending the owner.**                |
+| iPhone Safari — standalone Home Screen PWA | Primary target. Automated WebKit CI; physical-iPhone acceptance checks remain with the owner.         |
 | Desktop Chromium                           | Verified locally: all end-to-end, layout, theme and offline tests pass.                               |
 | Firefox                                    | Verified locally: all applicable tests pass (2 synthetic-clipboard tests skipped on the engine).      |
 | WebKit                                     | Runs in CI (Linux WebKit build); host libraries for WebKit were unavailable on the authoring machine. |
@@ -242,10 +242,11 @@ where `navigator.vibrate` genuinely exists. See [docs/Platform.md](docs/Platform
 
 ## Known limitations
 
-- **Physical iPhone acceptance is pending owner verification** for v0.1.1 (v0.1.0 was
-  reviewed and approved by the owner in a desktop browser and an iPhone browser, without
-  a formal device checklist). Automated WebKit runs in CI and layouts were verified by
-  viewport emulation; tier 3/4 verification remains with the owner.
+- **Physical iPhone acceptance checks remain pending the owner** for v0.1.2. The owner
+  approved v0.1.1 from an engineering and design standpoint and previously reviewed
+  v0.1.0 in desktop and iPhone browsers, subject to the remaining physical-device
+  checklist (`docs/Release.md`). Automated WebKit runs in CI and layouts were verified
+  by viewport emulation; tier 3/4 verification remains with the owner.
 - Negative-base fractional powers such as `(-8)^(1/3)` report a domain error; use
   `3 ʸ√ -8` → `−2` (documented policy).
 - `0^0 = 1` by convention.
@@ -254,7 +255,6 @@ where `navigator.vibrate` genuinely exists. See [docs/Platform.md](docs/Platform
 - Scientific mode scrolls slightly on very small screens (≤ 375 × 667) — the standard
   calculator fits without scrolling on typical iPhones.
 - No RTL/localised interface yet (English only).
-- No custom domain yet: `calc.kovina.org` is reserved for after owner review.
 - WebKit is exercised in CI only; local WebKit could not launch without host libraries
   requiring `sudo` on the authoring machine.
 - Kovina design standards v1.3.0 are an unpublished draft; compliance is recorded against
@@ -264,8 +264,7 @@ where `navigator.vibrate` genuinely exists. See [docs/Platform.md](docs/Platform
 
 ## Roadmap
 
-- Owner acceptance on a physical iPhone for v0.1.1 (motion, theme switching, reduced motion, sound, installed guidance); address any findings before v0.2.0.
-- Configure `calc.kovina.org` after review.
+- Complete the remaining physical-iPhone acceptance checks for v0.1.1/v0.1.2 (motion, theme switching, reduced motion, sound, installed guidance, safe areas, VoiceOver, offline relaunch); address any findings with a v0.1.x patch. OpenCalc is in **stable maintenance with feature development frozen** until explicitly authorised.
 - Optional: localisation and RTL logical properties.
 - Native wrappers (iOS, Android, Windows, macOS, Linux) reusing `src/engine`,
   `src/state` and the platform adapter boundary — no scaffold projects exist yet.

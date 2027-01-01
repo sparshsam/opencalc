@@ -127,11 +127,24 @@ with 192/512 icons; all requests same-origin; zero console errors.
   scientific pad fits 390×844 and above; every key ≥ 44 px at all nine viewports.
 - Chromium and Firefox end-to-end suites pass (tier 2); WebKit runs in CI.
 
+### Closure domain verification (2027-01-01)
+
+After `calc.kovina.org` was attached to the existing Vercel project (Cloudflare DNS-only
+CNAME → `cname.vercel-dns.com`), a fresh logged-out browser verified the canonical URL:
+HTTPS HTTP/2 200 with CSP, HSTS, Permissions-Policy, Referrer-Policy, nosniff and
+X-Frame-Options; HTTP 308 → HTTPS; Let's Encrypt certificate `CN=calc.kovina.org`
+(2027-01-01 → 2027-04-01); service worker scope `https://calc.kovina.org/`, script
+`https://calc.kovina.org/sw.js`, cache `opencalc-v0.1.1-9edb13dbccda9596`; initial theme
+resolved by `theme-init.js`; `2 + 3 = 5`; `200 + 10% = 220`; offline reload
+`6 × 7 = 42`; manifest standalone with `/192.png` and `/512.png` returning 200; every
+request to `https://calc.kovina.org`; zero console errors. `opencalc-nine.vercel.app`
+continues to serve the same project as the non-canonical Vercel default alias.
+
 ## What is not automated
 
 - Physical iPhone instalment, safe-area edges, on-device performance, VoiceOver.
 - Lighthouse/Web Vitals scores (no CI browser-performance gate; bundle budget is enforced
-  in `scripts/shell.mjs`: current build **196,138 gzip bytes** excluding `sw.js`, budget
+  in `scripts/shell.mjs`: current build **196,170 gzip bytes** excluding `sw.js`, budget
   200,000).
 - RTL or localisation (English only).
 - Real touch-hardware latency (runtime `:active` timing is asserted in emulation only).

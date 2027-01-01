@@ -13,6 +13,13 @@
 `EXP-*` references below are the draft identifiers used as the design brief the
 owner confirmed. They become citable once v1.3.0 lands on `origin/main`.
 
+**Closure re-check (2027-01-01, release v0.1.2):** origin branches are `main`,
+`feat/standards-complete-app-anatomy` and `app-icons-design`; none carries v1.3.0
+(`VERSION.md` on each is v1.2.0) and the local `standards/design-experience-1.3`
+draft remains unpushed. The published v1.2.0 / draft v1.3.0 distinction therefore
+stands. The owner approved v0.1.1 on engineering and design; physical-device tiers
+remain pending.
+
 Status legend: **C** Compliant · **P** Partially compliant · **N** Noncompliant ·
 **NA** Not applicable · **PV** Pending verification (evidence tier unavailable).
 

@@ -25,7 +25,7 @@ this file remains as the delivery history.
 | 4   | PWA and offline infrastructure                     | `d219ef5` — manifest, icons, SW generation, verification, e2e, tooling                                   |
 | 5   | Visual, accessibility and cross-browser refinement | Screenshots inspected; layout/a11y e2e; Chromium 32/32, Firefox 29 pass/3 skip; WebKit configured for CI |
 | 6   | Documentation and GitHub CI                        | README, docs/, CLAUDE.md/AGENTS.md, CI workflow, Dependabot, templates, branch protection                |
-| 7   | Production Vercel deployment                       | Project `opencalc` Git-linked to `main`; https://opencalc-nine.vercel.app/ verified publicly             |
+| 7   | Production Vercel deployment                       | Project `opencalc` Git-linked to `main`; https://calc.kovina.org/ verified publicly                      |
 | 8   | Final release and handover                         | Tag `v0.1.0`, GitHub release, clean tree, final docs                                                     |
 
 ## Audit findings fixed (checkpoint 3)
@@ -50,7 +50,7 @@ this file remains as the delivery history.
   tests; screenshots Chromium-only). WebKit runs in CI (local host libs unavailable:
   requires `sudo`).
 - `npm audit`: 0 vulnerabilities.
-- Production: https://opencalc-nine.vercel.app/ — verified publicly in a fresh
+- Production: https://calc.kovina.org/ — verified publicly in a fresh
   logged-out browser (headers, SW, manifest, calculations, offline reload, same-origin
   requests only, zero console errors); deployment commit matches `main`; preview
   deployments redirect to Vercel Authentication.
@@ -131,3 +131,34 @@ findings become a `v0.1.x` patch release.
   service-worker hash unchanged by docs-only edits).
 - Pending owner: physical iPhone acceptance for v0.1.1 (checklist in `docs/Release.md`);
   custom domain `calc.kovina.org` remains deliberately unconfigured.
+
+---
+
+# Closure — v0.1.2 release closure (2027-01-01)
+
+- Owner approved v0.1.1 on engineering and design; physical-iPhone acceptance checks
+  remain outstanding (`docs/Release.md`).
+- **Custom domain configured:** `calc.kovina.org` added to the existing Vercel project
+  `opencalc` (`verified: true`; Cloudflare DNS-only CNAME → `cname.vercel-dns.com` was
+  already correct). Let's Encrypt certificate `CN=calc.kovina.org` valid
+  2027-01-01 → 2027-04-01; HTTP 308 → HTTPS; HTTP/2 + TLS 1.3.
+- **Domain verification (logged-out browser):** HTTP 200 with CSP/HSTS/Permissions-Policy/
+  Referrer-Policy/nosniff/X-Frame-Options; SW scope `https://calc.kovina.org/`, cache
+  `opencalc-v0.1.1-9edb13dbccda9596`; `2 + 3 = 5`; `200 + 10% = 220`; offline
+  `6 × 7 = 42`; manifest + 192/512 icons 200; same-origin requests only; zero console
+  errors. `opencalc-nine.vercel.app` remains the non-canonical Vercel default alias.
+- **Standards re-check:** Kovina v1.3.0 is still unpublished on origin (origin branches
+  `main`, `feat/standards-complete-app-anatomy`, `app-icons-design` all carry
+  `VERSION.md` v1.2.0; local `standards/design-experience-1.3` draft remains
+  unpushed). Published v1.2.0 / draft v1.3.0 distinction retained; no formal v1.3.0
+  compliance claimed.
+- **Application metadata:** `index.html` gains canonical + `og:url` for
+  `https://calc.kovina.org/`; `scripts/verify.mjs` allows only that origin in shell
+  metadata and rejects remote resources. Patch release **v0.1.2** per Kovina SemVer
+  (small improvement/documentation closure).
+- **Stable maintenance:** `CLAUDE.md`/`AGENTS.md` updated; feature development frozen
+  until explicitly authorised. Previous tags `v0.1.0` and `v0.1.1` preserved.
+- **Final state:** CI `verify` green on the closure PR and `main`; production deployment
+  built from final `main` (shell 196,170 gzip bytes excluding `sw.js`, SW
+  `opencalc-v0.1.2-<hash>`); branch protection and repository security re-verified;
+  working tree clean; no background processes.

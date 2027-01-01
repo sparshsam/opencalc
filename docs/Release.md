@@ -32,7 +32,7 @@ gh pr create --fill
 
 # 3. Confirm production
 #    Vercel deploys main automatically. Verify:
-curl -sI https://opencalc-nine.vercel.app/
+curl -sI https://calc.kovina.org/
 #    and confirm the deployment commit SHA matches the release commit.
 
 # 4. Tag and publish
@@ -51,6 +51,14 @@ gh release create v0.1.0 --title "OpenCalc v0.1.0" --notes-file <(sed -n ... CHA
   relax only the blocking rule, complete the operation, and restore immediately. Never
   leave `main` unprotected.
 - No force-push and no rewriting of published history, ever.
+
+## Owner status at closure
+
+- Engineering/design: the owner approved v0.1.1 from an engineering and design
+  standpoint. Feature development is frozen; OpenCalc is in stable maintenance.
+- Canonical production URL: **https://calc.kovina.org/** (configured during closure;
+  see `docs/Deployment.md`).
+- Outstanding: the physical-iPhone acceptance checks below remain with the owner.
 
 ## v0.1.1 refinement acceptance (owner, physical iPhone)
 
@@ -84,7 +92,7 @@ Physical iPhone installation and on-device checks have **not** been performed by
 engineering session. Before accepting v0.1.0 the owner should verify on a real iPhone
 (Safari, iOS current):
 
-- [ ] Open `https://opencalc-nine.vercel.app/` in Safari; confirm it loads without login.
+- [ ] Open `https://calc.kovina.org/` in Safari; confirm it loads without login.
 - [ ] Share → Add to Home Screen; confirm the icon, title "OpenCalc" and standalone
       launch (no Safari chrome).
 - [ ] Confirm layout clears the notch/Dynamic Island, home indicator and rounded corners

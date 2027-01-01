@@ -4,6 +4,43 @@ All notable changes to OpenCalc are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] — 2027-01-01
+
+Release closure: canonical production domain and stable-maintenance transition. No
+design, mathematical, architectural or functional changes.
+
+### Added
+
+- **Canonical domain** `https://calc.kovina.org/` attached to the existing Vercel
+  project `opencalc` (Cloudflare DNS-only CNAME → `cname.vercel-dns.com`; verified,
+  Let's Encrypt certificate 2027-01-01 → 2027-04-01, HTTP 308 → HTTPS, HTTP/2 + TLS 1.3).
+  Verified publicly with CSP/security headers, service worker scope
+  `https://calc.kovina.org/`, cache `opencalc-v0.1.1-9edb13dbccda9596`, calculations,
+  offline `6 × 7 = 42`, manifest/icons and same-origin-only requests with zero console
+  errors.
+- Canonical metadata in `index.html` (`rel="canonical"`, `og:url`) and a build check in
+  `scripts/verify.mjs` that rejects any remote shell URL other than the canonical
+  origin.
+
+### Changed
+
+- README, deployment, testing, security, platform, release, roadmap, compliance,
+  experience and progress documentation now name `https://calc.kovina.org/` as the
+  canonical production URL. `opencalc-nine.vercel.app` remains the non-canonical
+  Vercel default alias.
+- `CLAUDE.md` / `AGENTS.md` establish stable maintenance: feature development frozen
+  until explicitly authorised; maintenance procedures, outstanding physical-iPhone
+  checks and future priorities recorded.
+- Re-checked Kovina standards publication: v1.3.0 is still unpublished on
+  `sparshsam/kovina` origin; the published v1.2.0 / draft v1.3.0 distinction is
+  retained and formal v1.3.0 compliance remains unclaimed.
+
+### Verification
+
+236 Vitest tests, 72 contrast checks, 0 vulnerabilities, CI `verify` across Chromium,
+Firefox and WebKit, production verified on both `calc.kovina.org` and the Vercel
+alias. Previous tags `v0.1.0` and `v0.1.1` are preserved.
+
 ## [0.1.1] — 2027-01-01
 
 Kovina design-standards compliance and interaction refinement. The visual identity,
@@ -105,7 +142,7 @@ First official release. Mathematics, beautifully simplified.
   unit/property/UI tests, build, PWA verify, Playwright on three engines, audit),
   Dependabot, issue and pull-request templates, branch protection on `main`.
 - **Production** — Vercel project `opencalc` Git-linked to `main` at
-  https://opencalc-nine.vercel.app/ with strict CSP and security headers.
+  https://calc.kovina.org/ with strict CSP and security headers.
 
 ### Recovered foundation (from the Hermes handover, verified and preserved)
 

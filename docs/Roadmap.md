@@ -5,9 +5,10 @@
 Complete offline iPhone-first PWA: standard and scientific calculators, memory, history,
 settings, 34-digit decimal engine, verified PWA shell and documentation.
 
-Pending from v0.1.0: physical iPhone acceptance by the owner, and configuration of
-`calc.kovina.org` after owner review (the Vercel project is currently served at
-`https://opencalc-nine.vercel.app/`).
+Configured during closure: canonical production domain **https://calc.kovina.org/**
+(Cloudflare DNS-only CNAME → `cname.vercel-dns.com`, attached to the existing Vercel
+project, Let's Encrypt certificate verified). Remaining from v0.1.0/v0.1.1: physical
+iPhone acceptance checks by the owner.
 
 ## v0.1.1 — design refinement (2027-01-01)
 
@@ -22,9 +23,14 @@ installed-mode install-guidance rule, compliance matrix and experience record. S
 - Fix anything found during physical iPhone acceptance of v0.1.0/v0.1.1.
 - Keep dependencies patched through Dependabot (reviewed, never blind upgrades).
 
-## v0.2.0 — candidate themes (not authorised yet)
+## v0.1.2 — release closure (2027-01-01)
 
-- Custom domain `calc.kovina.org`.
+Canonical domain `calc.kovina.org` configured and verified; canonical metadata and
+documentation updated; repository enters **stable maintenance with feature development
+frozen** until explicitly authorised. No engine, design or functional changes.
+
+## v0.2.0 — candidate themes (not authorised; feature development frozen)
+
 - Localisation and RTL logical properties (English-only today).
 - Optional history search or date grouping.
 - Scientific-mode density improvements for very small screens.

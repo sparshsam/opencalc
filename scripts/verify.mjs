@@ -37,12 +37,27 @@ for (const needle of [
   'rel="preload"',
   'type="module"',
   'src="/theme-init.js"',
+  'rel="canonical" href="https://calc.kovina.org/"',
+  'property="og:url" content="https://calc.kovina.org/"',
 ]) {
   assert.ok(html.includes(needle), `index.html is missing ${needle}`);
 }
+// Canonical/OG metadata may name the production origin; no other remote URL
+// (resource, script, stylesheet, font or image) is allowed in the shell.
+const remoteUrls = [...html.matchAll(/https?:\/\/[^"'\s<>]+/g)].map((match) => match[0]);
+for (const url of remoteUrls) {
+  assert.ok(
+    url.startsWith("https://calc.kovina.org/"),
+    `unexpected remote URL in index.html: ${url}`,
+  );
+}
 assert.ok(
-  !html.includes("http://") && !html.includes("https://"),
-  "index.html must not reference remote URLs",
+  html.includes('<link rel="canonical" href="https://calc.kovina.org/"'),
+  "canonical URL missing",
+);
+assert.ok(
+  !/<(?:script|img|link[^>]*rel="stylesheet")[^>]+https?:\/\//.test(html),
+  "remote resource in shell",
 );
 
 const sw = read("dist/sw.js", "utf8");
