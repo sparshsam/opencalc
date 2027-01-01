@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a focused improvement that fits a calm, offline calculator.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Keep in mind OpenCalc stays offline, account-free, ad-free and local-first.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This does not require a server, account, telemetry or network request.
+          required: true

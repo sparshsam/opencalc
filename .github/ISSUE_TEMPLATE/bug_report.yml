@@ -1,0 +1,48 @@
+name: Bug report
+description: Something calculates, renders or behaves incorrectly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make OpenCalc better. Please do not include private
+        calculations or personal data.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The expression, what you expected, and what appeared instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OpenCalc version
+      placeholder: "0.1.0 (Settings → About)"
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did it happen?
+      options:
+        - iPhone — Home Screen app
+        - iPhone — Safari
+        - Android
+        - Desktop browser
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "Safari (iOS 18), Chrome 130, Firefox 140 …"
