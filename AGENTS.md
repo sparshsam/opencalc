@@ -92,8 +92,13 @@ file byte-identical to `CLAUDE.md`.**
   7 feedback), production build (**196,138 gzip bytes** excluding `sw.js`, budget
   200,000; v0.1.0 was 194,682 reported / 194,756 local), PWA verification.
 - `npm run e2e` locally: **Chromium 38/38**, **Firefox 36 passed / 2 skipped**
-  (synthetic clipboard paste unsupported by the engine). 38 test cases across
-  calculator/pwa/layout/motion specs; **WebKit executes in CI**.
+  (synthetic clipboard paste unsupported by the engine). CI `verify` on PR #3
+  (Chromium + Firefox + WebKit): **112 passed, 2 expected skips, 0 flaky**.
+- Live production v0.1.1 (deployment from `2f64283`) verified in a fresh logged-out
+  browser: HTTP 200 + security headers, SW `opencalc-v0.1.1-9edb13dbccda9596`,
+  `/theme-init.js` 200, `2 + 3 = 5`, `200 + 10% = 220`, `0.15s/0.05s` press transition,
+  `result-shake` `0.36s`, offline `6 × 7 = 42`, zero AudioContexts before opt-in,
+  same-origin requests only, zero console errors.
 - `npm audit`: 0 vulnerabilities. Dependency set unchanged; no animation library.
 - Static screenshots pixel-identical to v0.1.0 (0.0000% changed for standard
   dark/light, scientific dark/light, desktop, small iPhone, landscape, settings; history

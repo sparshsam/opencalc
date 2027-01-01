@@ -107,9 +107,15 @@ Verified for **v0.1.0** after deployment (2027-01-01): fresh unauthenticated bro
 loaded the production URL with HTTP 200, CSP/security headers, service worker claimed,
 `2 + 3 = 5`, `200 + 10% = 220`, offline reload `6 × 7 = 42`, manifest standalone with
 192/512 icons, all requests same-origin, zero console errors; preview deployments
-redirected (302) to Vercel Authentication. The **v0.1.1** refinement is re-verified on
-the same procedure after its production deployment; the release report and
-`docs/PROGRESS.md` record the deployment commit and results.
+redirected (302) to Vercel Authentication.
+
+Verified for **v0.1.1** after PR #3 merged (2027-01-01, production deployment built
+from `2f64283`): HTTP 200 with CSP/security headers; service worker
+`opencalc-v0.1.1-9edb13dbccda9596` controlling the page; `/theme-init.js` served 200;
+`2 + 3 = 5` and `200 + 10% = 220`; key transition computed as `scale, background-color`
+over `0.15s, 0.05s`; validation error animation `result-shake` `0.36s`; offline reload
+`6 × 7 = 42`; zero `AudioContext` instances before opting into sound; manifest standalone
+with 192/512 icons; all requests same-origin; zero console errors.
 
 ## Manual verification performed for v0.1.1 (2026-01-01, local)
 
