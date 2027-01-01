@@ -72,7 +72,7 @@ automated verification.
 
 ### Unavailable criteria — owner testing procedures
 
-- **A1/A2/A10/A12/A13** — On a physical iPhone: open https://opencalc-nine.vercel.app/ in Safari; verify layout clears notch/Dynamic Island/home indicator in portrait and landscape; Share → Add to Home Screen; launch standalone; enable aeroplane mode, force-quit and reopen; calculate `200 + 10% = 220`; change theme and format, close fully, relaunch and confirm persistence. Record device + iOS version.
+- **A1/A2/A10/A12/A13** — On a physical iPhone: open https://calc.kovina.org/ in Safari; verify layout clears notch/Dynamic Island/home indicator in portrait and landscape; Share → Add to Home Screen; launch standalone; enable aeroplane mode, force-quit and reopen; calculate `200 + 10% = 220`; change theme and format, close fully, relaunch and confirm persistence. Record device + iOS version.
 - **A4** — Press and hold a key: compression must begin on contact; tap adjacent keys rapidly: no missed taps; Enter repeatedly must not double-fire.
 - **A7** — With VoiceOver: complete a calculation and confirm the result announcement; open and close History and Settings; verify every key has a spoken name; confirm no chatter during rapid digit entry.
 - **A15/A16** — With DevTools or Xcode Instruments: measure tap-to-display latency (< 100 ms), confirm no long tasks, leave installed app idle 10 minutes and check battery impact.
@@ -114,7 +114,7 @@ A4, A7, A10, A12, A13, A15, A16, A20, A21, A22) at device/owner tiers are unavai
 ## 7. Post-merge production verification (tier 2)
 
 After PR #3 merged (`2f64283`), a fresh logged-out browser verified the live v0.1.1
-deployment at https://opencalc-nine.vercel.app/: HTTP 200 with CSP and security headers;
+deployment at https://calc.kovina.org/: HTTP 200 with CSP and security headers;
 service worker `opencalc-v0.1.1-9edb13dbccda9596` controlling the page; `/theme-init.js`
 served 200; `2 + 3 = 5` and `200 + 10% = 220`; key transition `scale, background-color`
 over `0.15s, 0.05s`; validation error animation `result-shake` `0.36s`; offline reload
@@ -122,7 +122,16 @@ over `0.15s, 0.05s`; validation error animation `result-shake` `0.36s`; offline 
 with 192/512 icons; all requests same-origin; zero console errors. CI `verify` on PR #3
 (Chrome, Firefox, WebKit) reported 112 passed, 2 expected skips, 0 flaky.
 
-## 8. Adoption level
+## 8. Closure note (v0.1.2, 2027-01-01)
+
+Owner reviewed v0.1.1 and approved it from an engineering and design standpoint,
+subject to remaining physical-iPhone acceptance checks (criteria A1, A2, A4, A7, A10,
+A12, A13, A15, A16, A20, A21, A22 remain unavailable at tiers 3–4 with procedures
+above). Canonical production domain `https://calc.kovina.org/` was configured and
+verified during closure. Kovina v1.3.0 remained unpublished on re-check; adoption
+stays **L1** and the published v1.2.0 / draft v1.3.0 distinction is retained.
+
+## 9. Adoption level
 
 **L1 (Baseline)** — non-waivable requirements pass; every applicable criterion is
 verified at its achievable tier or recorded unavailable with a reproducer; no

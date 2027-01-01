@@ -180,6 +180,18 @@ component contains a literal duration or easing curve (enforced by
 | Physical-device tiers (A1, A2, A4, A7, A10, A12, A13, A15, A16, A20, A21, A22) | Pending verification                                                 | Procedures in `docs/experience/acceptance-2027-01.md`; owner checklist in `docs/Release.md`   |
 | Formal v1.3.0 compliance                                                       | Pending publication                                                  | v1.3.0 standards are an unreleased local draft; only published v1.2.0 can be formally claimed |
 
+## Closure status (v0.1.2)
+
+- Canonical production domain: **https://calc.kovina.org/** (configured during closure;
+  see `docs/Deployment.md`).
+- Owner approved v0.1.1 on engineering and design; physical-iPhone acceptance checks
+  remain pending.
+- Kovina v1.3.0 design standards remain unpublished (re-checked 2027-01-01); the v1.2.0
+  published baseline and draft v1.3.0 distinction is retained.
+- Repository is in **stable maintenance**: feature development is frozen until
+  explicitly authorised. Design disciplines remain ongoing maintenance requirements for
+  any authorised change.
+
 ## Maintenance expectation
 
 These principles are ongoing maintenance requirements, not a one-time exercise.

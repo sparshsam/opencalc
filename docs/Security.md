@@ -36,11 +36,16 @@ claims.
 
 ## Production-readiness review
 
-- **External requests:** none (verified by CSP and bundle scan).
+- **Canonical origin & TLS:** production is served at `https://calc.kovina.org/` over
+  HTTP/2 + TLS 1.3 with a Let's Encrypt certificate (valid 2027-01-01 → 2027-04-01,
+  auto-renewed); HTTP is redirected 308 to HTTPS; HSTS is enabled. Preview deployments
+  remain behind Vercel Authentication.
+- **External requests:** none (verified by CSP, bundle scan and production browser run
+  where every request targeted `https://calc.kovina.org`).
 - **Permissions:** only Vibration and Clipboard-write where available and user-initiated;
   both are graceful when denied or absent.
 - **Bundle size / performance:** 309.7 kB raw JS (97.1 kB gzip), 20.4 kB CSS (5.1 kB
-  gzip), four font subsets (79 kB total), theme-init.js < 1 kB. Total shell 196,138
+  gzip), four font subsets (79 kB total), theme-init.js < 1 kB. Total shell 196,170
   gzip bytes; budget 200,000.
 - **Startup/input responsiveness:** local screenshots and e2e runs complete in
   milliseconds per interaction; no animation loop or polling exists. The only timer is
