@@ -85,9 +85,14 @@ test.describe("persistence and offline", () => {
     // Keys are ignored while a modal is open; wait for the sheet to unmount.
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
-    await page.keyboard.type("7+8");
-    await page.keyboard.press("Enter");
+    // Drive this test through the buttons; keyboard input is covered elsewhere.
+    await press(page, "7");
+    await press(page, "Plus");
+    await press(page, "8");
+    await press(page, "Equals");
+    await expect(page.locator(".result")).toHaveText("15");
     await press(page, "Memory store");
+    await expect(page.locator(".chips")).toContainText("M");
     // Persistence runs in effects after render; wait for the writes before reloading.
     await page.waitForFunction(() => localStorage.getItem("opencalc.memory.v1") === "15");
     await page.waitForFunction(() => localStorage.getItem("opencalc.history.v1") !== null);
