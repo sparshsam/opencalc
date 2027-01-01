@@ -7,56 +7,80 @@ npm run check   # format → lint → typecheck → contrast → vitest → buil
 npm run e2e     # Playwright against the production build (vite preview)
 ```
 
-### Unit and property tests (`npm test`, Vitest 5)
+### Unit, property and design-system tests (`npm test`, Vitest 5)
 
-| File                              |             Tests | Covers                                                                                                                                                                                                            |
-| --------------------------------- | ----------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/engine.test.ts`            |                44 | Decimal arithmetic, precedence, percentages, functions, notation, errors, token streams                                                                                                                           |
-| `tests/reference.test.ts`         |                81 | Independent Python 50-digit reference values + exact trigonometric landmarks + tangent poles + large magnitudes                                                                                                   |
-| `tests/engine.properties.test.ts` | 9 property suites | fast-check with hundreds of generated cases: exact BigInt addition/multiplication, subtraction identity, division round-trip, precedence identities, percentage identities, display round-trip                    |
-| `tests/calculator.test.ts`        |                42 | Reducer rules: entry, operators, equals/repeat, percentages, parentheses, sign, backspace/clear, scientific keys, memory, paste/insert, modes, feedback events, token rendering                                   |
-| `tests/audit.test.ts`             |                22 | Takeover audit regressions: exact cancellation, noise suppression, small results, notation consistency, precision reuse, angle boundaries, domain errors, malformed input, resource bounds, keypad function scope |
-| `tests/ui.test.tsx`               |                12 | jsdom + Testing Library: rendering, keypad flows, live preview, keyboard, burst key events, errors, memory, scientific mode, copy, history actions, settings/reset, capability gating, corrupt/blocked storage    |
+| File                              |             Tests | Covers                                                                                                                                                                                                                                                                                                |
+| --------------------------------- | ----------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/engine.test.ts`            |                44 | Decimal arithmetic, precedence, percentages, functions, notation, errors, token streams                                                                                                                                                                                                               |
+| `tests/reference.test.ts`         |                81 | Independent Python 50-digit reference values + exact trigonometric landmarks + tangent poles + large magnitudes                                                                                                                                                                                       |
+| `tests/engine.properties.test.ts` | 9 property suites | fast-check with hundreds of generated cases: exact BigInt arithmetic, identities, percentage identities, display round-trip                                                                                                                                                                           |
+| `tests/calculator.test.ts`        |                42 | Reducer rules: entry, operators, equals/repeat, percentages, parentheses, sign, backspace/clear, scientific keys, memory, paste/insert, modes, feedback events, token rendering                                                                                                                       |
+| `tests/audit.test.ts`             |                22 | Mathematical audit regressions (exact cancellation, noise suppression, small results, notation, precision reuse, domains, bounds, keypad function scope)                                                                                                                                              |
+| `tests/ui.test.tsx`               |                16 | jsdom + Testing Library: keypad flows, live preview, keyboard incl. burst events, errors and validation-pulse replay, memory, scientific mode, copy, history, settings/reset, theme-switch suppression and recovery, capability gating, installed-mode install-guidance rule, corrupt/blocked storage |
+| `tests/motion.test.ts`            |                12 | Motion token audit (EXP-T3): canonical token defaults declared once, no literal durations/easing in component CSS, press/entrance/shake/theme-suppression rules, reduced-motion rules, startup theme script placement                                                                                 |
+| `tests/theme-init.test.ts`        |                 3 | Startup theme script: stored light/dark, system preference, malformed/blocked/unknown fallback, meta theme-color                                                                                                                                                                                      |
+| `tests/feedback.test.ts`          |                 7 | Haptic honesty (only where vibration exists), sound off by default without audio context, lazy context + resume, monophonic rapid-input limiter, silent degradation, dispose                                                                                                                          |
 
-**Total: 211 passing tests in 6 files.** (The Hermes handover baseline was 176 in the
-first four files; the takeover added 22 audit and 13 UI tests.)
+**Total: 236 passing tests in 9 files.** (v0.1.0 baseline: 211 in 6 files. The v0.1.1
+design refinement added 12 motion, 3 theme-init, 7 feedback and 3 UI tests.)
 
-`node scripts/contrast.mjs` verifies **36 WCAG contrast pairs** across both themes.
+`node scripts/contrast.mjs` verifies **18 foreground/background pair definitions across
+four palettes** (base dark, base light, increased-contrast dark, increased-contrast
+light) = **72 checks** against WCAG 2.2.
 
 ### End-to-end (`npm run e2e`, Playwright 1.66)
 
-`e2e/calculator.spec.ts` — standard calculator flows, contextual percentages, repeated
-equals, parentheses, sign/backspace/C/AC, errors and recovery, adaptive preview,
-memory, copy; scientific functions, angle units, second functions and scientific
-notation; history reuse/restore/delete/clear; settings theme/number-format/angle/reset;
-haptics toggle honesty.
+38 test cases across four spec files, executed against the production build:
 
-`e2e/pwa.spec.ts` — keyboard and numeric-keypad input, clipboard paste (skipped where
-the engine cannot construct synthetic clipboard data), persistence across reloads,
-history-persistence opt-out, **offline startup and offline calculation** after the
-first load with the service worker active, production metadata (manifest, icons, SW,
-licences).
+- `e2e/calculator.spec.ts` (12) — standard calculator flows, contextual percentages,
+  repeated equals, parentheses, sign/backspace/C/AC, errors and recovery, adaptive
+  preview, memory, copy; scientific functions, angle units, second functions and
+  scientific notation; history reuse/restore/delete/clear; settings
+  theme/number-format/angle/reset; haptics toggle honesty.
+- `e2e/pwa.spec.ts` (6) — keyboard and numeric-keypad input, clipboard paste (skipped
+  where the engine cannot construct synthetic clipboard data), persistence across
+  reloads, history-persistence opt-out, **offline startup and offline calculation**,
+  production metadata (manifest, icons, SW, licences).
+- `e2e/layout.spec.ts` (13) — nine viewports (320×568 → 1280×800 plus landscape) assert
+  no horizontal overflow, ≥ 44 px targets for every key and "fits without scrolling"
+  where applicable; light/dark theme application; accessible names for every control;
+  polite live region; native dialog focus trap and focus restoration on Escape.
+- `e2e/motion.spec.ts` (7) — press feedback begins on contact and settles at 0.97;
+  rapid presses never lose input and motion never blocks math; sheet/error animation
+  names and durations; **reduced motion** removes entrances, shake and press scale while
+  keeping pressed colour feedback and correct math; theme switching suppresses
+  transitions then restores them, survives rapid switching and reload; stored theme is
+  applied by `theme-init.js` **before the app bundle loads** (delayed-bundle test);
+  **sound never autoplays** and creates exactly one `AudioContext` after opting in.
 
-`e2e/layout.spec.ts` — nine viewports (320×568 → 1280×800 plus landscape) assert no
-horizontal overflow, ≥ 44 px targets for every key and "fits without scrolling" where
-applicable; light/dark theme application; accessible names for every control; polite
-live region; native dialog focus trap and focus restoration on Escape; screenshot
-capture (local Chromium only).
+### Browser matrix
 
-**Total: 64 e2e tests** across three browser projects; screenshots are skipped in CI.
-
-### Browser matrix actually executed
-
-| Engine   | Where                                                                                                                                                                                      | Result                                                                            |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Chromium | Local (Playwright 1.66, Chromium build installed)                                                                                                                                          | **32/32 passed** including screenshots                                            |
-| Firefox  | Local (Playwright Firefox 1589)                                                                                                                                                            | **29 passed, 3 skipped** (2 synthetic-paste tests; screenshots are Chromium-only) |
-| WebKit   | Configured for CI — **could not launch locally**: the host lacks `libevent-2.1-7t64`, `libgstreamer-plugins-bad1.0-0`, `libavif16` and `sudo` requires a password on the authoring machine | Verified in CI (`npx playwright install --with-deps webkit`)                      |
+| Engine                     | Where                                                                                                                   | Result                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Chromium (Playwright 1.66) | Local                                                                                                                   | **38 passed**                                                                   |
+| Firefox (Playwright 1.66)  | Local                                                                                                                   | **36 passed, 2 skipped** (synthetic clipboard paste unsupported by the engine)  |
+| WebKit (Playwright 1.66)   | CI `verify` workflow (`npx playwright install --with-deps webkit`); host libraries unavailable locally (require `sudo`) | Executed on every pull request and `main` push; see Actions for the release run |
 
 **Mobile viewport emulation is not physical device testing.** The layout suite emulates
-iPhone viewports with device-scale factors; it cannot exercise iOS safe areas, Safari's
-address bar collapse, WebKit's service-worker eviction or real touch feel. Physical
-iPhone acceptance is an owner step (`docs/Release.md`).
+iPhone viewports; it cannot exercise iOS safe areas, Safari chrome collapse, WebKit
+service-worker eviction or real touch. Physical iPhone acceptance is an owner step
+(`docs/Release.md`). Nothing in this repository claims tier 3/4 verification.
+
+## Design evidence artefacts
+
+- `scripts/capture-screenshots.mjs [outDir] [baseURL]` — deterministic capture of nine
+  views (standard dark/light, scientific dark/light, history, settings, desktop, small
+  iPhone, landscape) at 2× density from a fresh context. `docs/screenshots/` holds the
+  current release; `docs/screenshots/v0.1.0/` is the previous baseline.
+- `scripts/capture-interactions.mjs [outDir] [baseURL]` — short WebM recordings in
+  `docs/media/`: keypad and sheets, theme switching, validation feedback, reduced
+  motion.
+- Pixel comparison of the v0.1.0 and v0.1.1 captures: standard dark/light, scientific
+  dark/light, desktop, small iPhone, landscape and settings are **0.0000% changed**;
+  history differs only in the rendered timestamp text (0.14% of pixels). The static
+  design identity is unchanged.
+- `tests/motion.test.ts` and `e2e/motion.spec.ts` are the deterministic replacement for
+  subjective "does motion feel right" claims; the recordings remain review artefacts.
 
 ## Production PWA verification (`node scripts/verify.mjs`)
 
@@ -65,40 +89,43 @@ Runs automatically at the end of `npm run check`. It asserts:
 - Manifest: name, scope, standalone, orientation `any`, categories, 192 + 512 maskable
   icons, valid theme/background colours.
 - `index.html`: manifest link, theme-color, Apple standalone meta, `viewport-fit=cover`,
-  apple-touch-icon, font preload, module script, no remote URLs.
+  apple-touch-icon, font preload, module script, startup `theme-init.js` in `<head>`,
+  no remote URLs.
+- `theme-init.js`: resolves stored and system theme, stays local.
 - Service worker: version format `opencalc-v<version>-<hash>`, `skipWaiting` and
-  `clients.claim`, every required file and every `.woff2`/`.js`/`.css` asset precached.
+  `clients.claim`, every required file (including `/theme-init.js`) and every
+  `.woff2`/`.js`/`.css` asset precached (20 files).
 - Bundle hygiene: no CDN references, no remote CSS URLs, no `eval(`, MIT + decimal.js
   text in `licenses.txt`.
 - **Simulated lifecycle in a VM**: install precaches without claiming; activate claims
   and deletes only old `opencalc-*` caches; cached shell serves `/` → `/index.html` and
   the manifest while offline; cross-origin, POST and unknown paths are not intercepted.
 
-## Manual verification performed during the takeover (2026-01-01)
+## Live production verification
 
-- Screenshots inspected for standard dark/light, scientific dark/light, history,
-  settings and desktop (kept in `docs/screenshots/`). Two visual defects found and fixed
-  during this pass: operator spacing collapsed by flex layout, and the scientific pad
-  shrinking under the keypad.
-- Numeric layout metrics: standard keypad fits without scrolling at 375×667, 390×844,
-  393×852, 430×932, 360×800, 768×1024, 1280×800; scientific pad fits 390×844 and above.
+Verified for **v0.1.0** after deployment (2027-01-01): fresh unauthenticated browser
+loaded the production URL with HTTP 200, CSP/security headers, service worker claimed,
+`2 + 3 = 5`, `200 + 10% = 220`, offline reload `6 × 7 = 42`, manifest standalone with
+192/512 icons, all requests same-origin, zero console errors; preview deployments
+redirected (302) to Vercel Authentication. The **v0.1.1** refinement is re-verified on
+the same procedure after its production deployment; the release report and
+`docs/PROGRESS.md` record the deployment commit and results.
 
-## Live production verification (2027-01-01)
+## Manual verification performed for v0.1.1 (2026-01-01, local)
 
-After the `v0.1.0` production deployment became Ready, a fresh unauthenticated browser
-context loaded https://opencalc-nine.vercel.app/: HTTP 200 with CSP, Permissions-Policy,
-Referrer-Policy, X-Frame-Options and HSTS headers applied; service worker registered and
-claimed the page; `2 + 3 = 5` and `200 + 10% = 220` evaluated; with the context set
-offline a reload started the app from cache and `6 × 7 = 42` still calculated; the
-manifest served standalone display with 192/512 icons; every network request went to
-`https://opencalc-nine.vercel.app` only; zero console errors. The deployment
-(`dpl_BXdMnBBLDMV4iCM92aPpc99oAtLg`) records `githubCommitSha`
-`419fb86760747b6043e68a8e815727c969c4be7d` on `main`. Preview deployments redirect
-(302) to Vercel Authentication; production is public.
+- Screenshots inspected before and after for all nine views; static views pixel-identical
+  to v0.1.0 (see pixel comparison above).
+- Interaction recordings reviewed against the expected sequences (keypad/sheets, theme
+  switching, error shake, reduced motion).
+- Layout metrics unchanged: standard keypad fits without scrolling at 375×667 and above;
+  scientific pad fits 390×844 and above; every key ≥ 44 px at all nine viewports.
+- Chromium and Firefox end-to-end suites pass (tier 2); WebKit runs in CI.
 
 ## What is not automated
 
-- Physical iPhone instalment, safe-area edges, on-device performance and VoiceOver.
+- Physical iPhone instalment, safe-area edges, on-device performance, VoiceOver.
 - Lighthouse/Web Vitals scores (no CI browser-performance gate; bundle budget is enforced
-  in `scripts/shell.mjs`: currently 194,682 gzip bytes excluding `sw.js`, budget 200,000).
+  in `scripts/shell.mjs`: current build **196,138 gzip bytes** excluding `sw.js`, budget
+  200,000).
 - RTL or localisation (English only).
+- Real touch-hardware latency (runtime `:active` timing is asserted in emulation only).

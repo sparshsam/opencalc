@@ -6,9 +6,9 @@ OpenCalc follows semantic versioning. `v0.1.0` is the first official release.
 
 1. Working tree clean except release metadata; on the release commit.
 2. `npm ci` from the lockfile.
-3. `npm run check` — Prettier, ESLint, strict TypeScript, 36 contrast pairs, Vitest
-   (engine, audit, property, reference, reducer, UI), production build, PWA/offline
-   verification, bundle budget.
+3. `npm run check` — Prettier, ESLint, strict TypeScript, 72 contrast checks (18 pairs
+   × 4 palettes), Vitest (engine, audit, property, reference, reducer, UI, motion,
+   theme-init, feedback), production build, PWA/offline verification, bundle budget.
 4. `npm run e2e` — Playwright end-to-end on Chromium, Firefox and WebKit (CI installs
    all three with `--with-deps`).
 5. `npm audit --audit-level=moderate` — zero known vulnerabilities.
@@ -51,6 +51,24 @@ gh release create v0.1.0 --title "OpenCalc v0.1.0" --notes-file <(sed -n ... CHA
   relax only the blocking rule, complete the operation, and restore immediately. Never
   leave `main` unprotected.
 - No force-push and no rewriting of published history, ever.
+
+## v0.1.1 refinement acceptance (owner, physical iPhone)
+
+In addition to the v0.1.0 checklist, when reviewing v0.1.1 confirm:
+
+- [ ] Keys and buttons compress smoothly on contact (0.97 scale) and release naturally;
+      rapid tapping never drops input.
+- [ ] Opening History/Settings shows a subtle entrance (no sliding panel or flash).
+- [ ] `1 ÷ 0 =` shows the error message with one brief shake; ordinary typing and
+      "2 +" do not shake. The error clears and the next calculation is correct.
+- [ ] Switching theme in Settings never shows colour interpolation or leftover
+      animation; startup uses the last chosen theme with no dark/light flash.
+- [ ] With iPhone **Reduce Motion** enabled in Accessibility settings: sheets appear
+      instantly, errors do not shake, keys still show a pressed colour, all maths works.
+- [ ] Key sounds (after enabling) are short, quiet, do not overlap into noise during
+      rapid input, and never play on launch.
+- [ ] When opened from the Home Screen, Settings no longer shows install guidance.
+- [ ] The app looks and feels like the OpenCalc you already approved (v0.1.0).
 
 ## Post-release verification
 

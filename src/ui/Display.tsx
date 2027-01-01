@@ -9,6 +9,8 @@ export interface DisplayProps {
   readonly preview: boolean;
   readonly canCopy: boolean;
   readonly copied: boolean;
+  /** Increments once per rejected submission so the error shake replays. */
+  readonly errorPulse: number;
   readonly onCopy: () => void;
   readonly decimalSeparator: "." | ",";
 }
@@ -28,6 +30,7 @@ export function Display({
   preview,
   canCopy,
   copied,
+  errorPulse,
   onCopy,
   decimalSeparator,
 }: DisplayProps) {
@@ -62,7 +65,7 @@ export function Display({
       </div>
       <div className="result-row">
         {state.error ? (
-          <div className="result" data-error="true">
+          <div className="result" data-error="true" key={`error-${errorPulse}`}>
             {state.error}
           </div>
         ) : (

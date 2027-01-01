@@ -39,8 +39,9 @@ claims.
 - **External requests:** none (verified by CSP and bundle scan).
 - **Permissions:** only Vibration and Clipboard-write where available and user-initiated;
   both are graceful when denied or absent.
-- **Bundle size / performance:** 308 kB raw JS (96.7 kB gzip), 17.1 kB CSS (4.5 kB gzip),
-  four font subsets (79 kB total). Total shell 194,682 gzip bytes; budget 200,000.
+- **Bundle size / performance:** 309.7 kB raw JS (97.1 kB gzip), 20.4 kB CSS (5.1 kB
+  gzip), four font subsets (79 kB total), theme-init.js < 1 kB. Total shell 196,138
+  gzip bytes; budget 200,000.
 - **Startup/input responsiveness:** local screenshots and e2e runs complete in
   milliseconds per interaction; no animation loop or polling exists. The only timer is
   the 1.4 s "Copied" confirmation.

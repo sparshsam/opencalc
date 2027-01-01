@@ -55,10 +55,26 @@
   --radius-panel: 22px;
   --radius-chip: 999px;
 
-  /* Motion */
-  --dur-press: 90ms;
-  --dur-panel: 200ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Motion — canonical Kovina Motion & Interaction tokens (draft v1.3.0 §4).
+     Declared once; components reference these names and never literals.
+     Recorded adjustments: --motion-error (360ms) is the validation-shake
+     duration fixed by EXP-MD3; sheets use --motion-spatial as panels. */
+  --motion-instant: 50ms;
+  --motion-press: 150ms;
+  --motion-fast: 180ms;
+  --motion-standard: 240ms;
+  --motion-spatial: 320ms;
+  --motion-expressive: 500ms;
+  --motion-error: 360ms;
+
+  --motion-scale-press: 0.97;
+  --motion-scale-enter: 0.97;
+
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-press: ease-out;
+  --motion-ease-linear: linear;
 
   /* Keys sized for thumbs but never below 44px (WCAG 2.2 / Apple HIG). */
   --key-min: 48px;
@@ -97,4 +113,45 @@
   --border-strong: rgba(0, 0, 0, 0.14);
   --shadow-sheet: 0 24px 60px rgba(31, 41, 33, 0.18);
   --scrim: rgba(20, 23, 20, 0.4);
+}
+
+/* Kovina Access (EXP-D7.3): progressive preference adaptations. Browsers
+   without support ignore these blocks; the default palettes are unchanged. */
+@media (prefers-contrast: more) {
+  :root {
+    --text: #ffffff;
+    --text-secondary: #e2e8e4;
+    --text-muted: #cbd3cd;
+    --error: #ffb3a8;
+    --accent: #52c765;
+    --key-accent: #076a12;
+    --key-accent-hover: #087915;
+    --key-accent-pressed: #06590f;
+    --border: rgba(255, 255, 255, 0.26);
+    --border-strong: rgba(255, 255, 255, 0.42);
+  }
+
+  :root[data-theme="light"] {
+    --text: #000000;
+    --text-secondary: #232823;
+    --text-muted: #2f352f;
+    --error: #8c1d18;
+    --accent: #05540e;
+    --border: rgba(0, 0, 0, 0.3);
+    --border-strong: rgba(0, 0, 0, 0.5);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --scrim: rgba(0, 0, 0, 0.88);
+    --accent-quiet: #1a2f1d;
+    --error-quiet: #3a2622;
+  }
+
+  :root[data-theme="light"] {
+    --scrim: rgba(20, 23, 20, 0.72);
+    --accent-quiet: #dcebdd;
+    --error-quiet: #f2dcda;
+  }
 }

@@ -9,9 +9,17 @@ Pending from v0.1.0: physical iPhone acceptance by the owner, and configuration 
 `calc.kovina.org` after owner review (the Vercel project is currently served at
 `https://opencalc-nine.vercel.app/`).
 
+## v0.1.1 — design refinement (2027-01-01)
+
+Kovina design-standards compliance and interaction refinement without redesign:
+canonical motion tokens with press/entrance/validation/theme behaviour, reduced-motion
+and preference adaptations, monophonic sound limiter, startup theme script (no flash),
+installed-mode install-guidance rule, compliance matrix and experience record. See
+`CHANGELOG.md`.
+
 ## v0.1.x — maintenance
 
-- Fix anything found during physical iPhone acceptance.
+- Fix anything found during physical iPhone acceptance of v0.1.0/v0.1.1.
 - Keep dependencies patched through Dependabot (reviewed, never blind upgrades).
 
 ## v0.2.0 — candidate themes (not authorised yet)

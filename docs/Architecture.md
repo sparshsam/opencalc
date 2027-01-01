@@ -95,6 +95,17 @@ bind it without untangling DOM code. See [Engine.md](Engine.md).
 - **Keyboard modality is explicit.** Tab-focused buttons keep native Enter/Space
   activation; focus left by pointer clicks (including after a dialog closes) yields to
   the global keypad (Enter = equals). Typing a calculator key releases leftover focus.
+- **Motion is a token layer.** `src/styles/tokens.css` declares the canonical Kovina
+  motion tokens; `tests/motion.test.ts` fails the build if component CSS contains a
+  literal duration/easing. The reducer and engine never depend on animation state.
+- **Theme changes are transition-free at paint.** `applyResolvedTheme` adds
+  `.theme-switching`, updates the palette and removes the class after the next paint
+  (generation-guarded for rapid switching). `theme-init.js` prevents a startup flash.
+- **Sound is monophonic.** `ClickSynth` keeps one active voice and releases the
+  previous in ~12 ms, so rapid input cannot stack oscillators.
+- **Design evidence is scripted.** `scripts/capture-screenshots.mjs` and
+  `scripts/capture-interactions.mjs` produce the reviewed screenshots and recordings
+  deterministically from the production build.
 
 ## Native readiness
 

@@ -51,9 +51,16 @@ const TONES: Record<FeedbackEvent, Tone> = {
   error: { frequency: 220, duration: 0.09, gain: 0.045 },
 };
 
+interface Voice {
+  oscillator: OscillatorNode;
+  gain: GainNode;
+}
+
 class ClickSynth {
   private context: AudioContext | null = null;
   private failed = false;
+  /** The most recent click. At most one voice sounds at a time. */
+  private voice: Voice | null = null;
 
   private ensure(): AudioContext | null {
     if (this.context) return this.context;
@@ -79,6 +86,18 @@ class ClickSynth {
     if (!context) return;
     if (context.state === "suspended") void context.resume().catch(() => undefined);
     const now = context.currentTime;
+    // Monophonic: quickly release the previous click so rapid input never
+    // stacks oscillators into a harsh chord. The newest key always wins.
+    const previous = this.voice;
+    if (previous) {
+      try {
+        previous.gain.gain.cancelScheduledValues(now);
+        previous.gain.gain.linearRampToValueAtTime(0.0001, now + 0.012);
+        previous.oscillator.stop(now + 0.016);
+      } catch {
+        /* A finished voice may already be stopped. */
+      }
+    }
     const oscillator = context.createOscillator();
     const gain = context.createGain();
     oscillator.type = "triangle";
@@ -91,9 +110,19 @@ class ClickSynth {
     gain.connect(context.destination);
     oscillator.start(now);
     oscillator.stop(now + tone.duration + 0.03);
+    this.voice = { oscillator, gain };
   }
 
   dispose(): void {
+    const voice = this.voice;
+    this.voice = null;
+    if (voice) {
+      try {
+        voice.oscillator.stop();
+      } catch {
+        /* Already stopped. */
+      }
+    }
     const context = this.context;
     this.context = null;
     if (context) void context.close().catch(() => undefined);
@@ -126,7 +155,6 @@ export function createFeedback(
     },
     update(next) {
       current = { ...next };
-      if (!next.sound) return;
     },
     dispose() {
       synth?.dispose();

@@ -12,8 +12,10 @@
 import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/styles/tokens.css", "utf8");
-const darkBlock = css.slice(css.indexOf(":root {"), css.indexOf(':root[data-theme="light"]'));
-const lightBlock = css.slice(css.indexOf(':root[data-theme="light"]'));
+const lightStart = css.indexOf(':root[data-theme="light"]');
+const firstMedia = css.indexOf("@media", lightStart);
+const darkBlock = css.slice(css.indexOf(":root {"), lightStart);
+const lightBlock = css.slice(lightStart, firstMedia === -1 ? undefined : firstMedia);
 
 function tokens(block) {
   const out = {};
@@ -58,20 +60,39 @@ const PAIRS = [
   ["--text", "--key-op", 4.5, "operator alternate labels"],
 ];
 
+const baseDark = tokens(darkBlock);
+const baseLight = { ...baseDark, ...tokens(lightBlock) };
+if (!baseLight["--text-secondary"]) baseLight["--text-secondary"] = baseDark["--text-secondary"];
+
+// Increased-contrast overrides (prefers-contrast: more) are checked with the
+// same pairs, merged over the base palettes.
+const hcStart = css.indexOf("@media (prefers-contrast: more)");
+let hcDark = {};
+let hcLight = {};
+if (hcStart !== -1) {
+  const block = css.slice(hcStart);
+  const lightAt = block.indexOf(':root[data-theme="light"]');
+  hcDark = tokens(block.slice(0, lightAt));
+  hcLight = tokens(block.slice(lightAt));
+}
+
 let failures = 0;
-for (const [name, block] of [
-  ["dark", darkBlock],
-  ["light", lightBlock],
+for (const [name, palette] of [
+  ["dark", baseDark],
+  ["light", baseLight],
+  ["dark · increased contrast", { ...baseDark, ...hcDark }],
+  ["light · increased contrast", { ...baseLight, ...hcLight }],
 ]) {
-  const palette = tokens(block);
-  if (!palette["--text-secondary"])
-    palette["--text-secondary"] = tokens(darkBlock)["--text-secondary"];
   console.log(`\n${name.toUpperCase()}`);
   for (const [fg, bg, min, purpose] of PAIRS) {
     const a = palette[fg];
     const b = palette[bg];
     if (!a || !b) {
       console.log(`  skip  ${fg} on ${bg} (missing)`);
+      continue;
+    }
+    if (!a.startsWith("#") || !b.startsWith("#")) {
+      console.log(`  skip  ${fg} on ${bg} (non-hex token)`);
       continue;
     }
     const value = ratio(a, b);

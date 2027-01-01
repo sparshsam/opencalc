@@ -116,17 +116,18 @@ button {
   border-radius: 14px;
   color: var(--text-secondary);
   transition:
-    background-color var(--dur-press) var(--ease),
-    color var(--dur-press) var(--ease);
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard),
+    color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .icon-button:hover {
   color: var(--text);
 }
 
-.icon-button:active {
+.icon-button:active:not(:disabled) {
   background: var(--key-fn-pressed);
-  transform: scale(0.96);
+  scale: var(--motion-scale-press);
 }
 
 .icon-button[aria-pressed="true"],
@@ -293,6 +294,33 @@ button {
   text-align: right;
   overflow: visible;
   text-wrap: balance;
+  animation: result-shake var(--motion-error) var(--motion-ease-linear) 1;
+}
+
+/* EXP-MD3 validation feedback: one 360ms horizontal shake per rejected
+   submission. The message and the error state remain without motion. */
+@keyframes result-shake {
+  0% {
+    translate: 0 0;
+  }
+  16.67% {
+    translate: -10px 0;
+  }
+  33.33% {
+    translate: 10px 0;
+  }
+  50% {
+    translate: -6px 0;
+  }
+  66.67% {
+    translate: 6px 0;
+  }
+  83.33% {
+    translate: -3px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
 }
 
 .copied-note {
@@ -318,11 +346,14 @@ button {
   font: 600 11.5px/1 var(--font-ui);
   letter-spacing: 0.07em;
   color: var(--text-secondary);
-  transition: background-color var(--dur-press) var(--ease);
+  transition:
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
-.mem-key:active {
+.mem-key:active:not([aria-disabled="true"]) {
   background: var(--key-fn-pressed);
+  scale: var(--motion-scale-press);
 }
 
 .mem-key[aria-disabled="true"] {
@@ -368,12 +399,12 @@ button {
   user-select: none;
   -webkit-user-select: none;
   transition:
-    background-color var(--dur-press) var(--ease),
-    transform var(--dur-press) var(--ease);
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .key:active {
-  transform: scale(0.972);
+  scale: var(--motion-scale-press);
   background: var(--key-pressed);
 }
 
@@ -473,17 +504,19 @@ dialog.sheet::backdrop {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sheet);
   padding-bottom: env(safe-area-inset-bottom);
-  animation: sheet-in var(--dur-panel) var(--ease);
+  transform-origin: bottom center;
+  animation: sheet-enter var(--motion-spatial) var(--motion-ease-enter) backwards;
 }
 
-@keyframes sheet-in {
+/* EXP-MD1: entrances begin at scale 0.97 and opacity 0 — never from zero. */
+@keyframes sheet-enter {
   from {
-    transform: translateY(14px);
-    opacity: 0.6;
+    opacity: 0;
+    scale: var(--motion-scale-enter);
   }
   to {
-    transform: none;
     opacity: 1;
+    scale: 1;
   }
 }
 
@@ -584,13 +617,20 @@ dialog.sheet::backdrop {
   border-radius: var(--radius-chip);
   font: 500 13px/1 var(--font-ui);
   color: var(--text-secondary);
-  transition: background-color var(--dur-press) var(--ease);
+  transition:
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .segment[aria-checked="true"] {
   background: var(--key);
   color: var(--text);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.segment:active {
+  background: var(--key-pressed);
+  scale: var(--motion-scale-press);
 }
 
 .switch {
@@ -601,7 +641,7 @@ dialog.sheet::backdrop {
   border-radius: var(--radius-chip);
   background: var(--key-fn);
   border: 1px solid var(--border-strong);
-  transition: background-color var(--dur-press) var(--ease);
+  transition: background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .switch::after {
@@ -614,8 +654,8 @@ dialog.sheet::backdrop {
   border-radius: 50%;
   background: var(--text-secondary);
   transition:
-    transform var(--dur-press) var(--ease),
-    background-color var(--dur-press) var(--ease);
+    translate var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .switch[aria-checked="true"] {
@@ -624,7 +664,7 @@ dialog.sheet::backdrop {
 }
 
 .switch[aria-checked="true"]::after {
-  transform: translateX(20px);
+  translate: 20px 0;
   background: #ffffff;
 }
 
@@ -634,6 +674,15 @@ dialog.sheet::backdrop {
   justify-content: center;
   min-width: 56px;
   min-height: 44px;
+  transition: scale var(--motion-press) var(--motion-ease-press);
+}
+
+.switch-hit:active {
+  scale: var(--motion-scale-press);
+}
+
+.switch-hit:active .switch {
+  opacity: 0.85;
 }
 
 .text-button {
@@ -643,11 +692,14 @@ dialog.sheet::backdrop {
   font: 600 13.5px/1 var(--font-ui);
   color: var(--text-secondary);
   background: var(--key-fn);
-  transition: background-color var(--dur-press) var(--ease);
+  transition:
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .text-button:active {
   background: var(--key-fn-pressed);
+  scale: var(--motion-scale-press);
 }
 
 .text-button-accent {
@@ -722,6 +774,14 @@ dialog.sheet::backdrop {
   text-align: right;
   padding: 4px 0;
   border-radius: 12px;
+  transition:
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
+}
+
+.history-calculation:active {
+  background: var(--key-fn);
+  scale: var(--motion-scale-press);
 }
 
 .history-expression {
@@ -762,10 +822,14 @@ dialog.sheet::backdrop {
   border-radius: 12px;
   font: 600 12px/1 var(--font-ui);
   color: var(--text-secondary);
+  transition:
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
 }
 
 .history-action:active {
   background: var(--key-fn-pressed);
+  scale: var(--motion-scale-press);
 }
 
 .history-action svg {
@@ -805,6 +869,19 @@ dialog.sheet::backdrop {
   border: 1px solid var(--border);
   font: 400 13px/1.4 var(--font-ui);
   color: var(--text-secondary);
+  transform-origin: top center;
+  animation: banner-enter var(--motion-standard) var(--motion-ease-enter) backwards;
+}
+
+@keyframes banner-enter {
+  from {
+    opacity: 0;
+    scale: var(--motion-scale-enter);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 .banner strong {
@@ -820,6 +897,14 @@ dialog.sheet::backdrop {
   background: var(--key-accent);
   color: var(--text-on-accent);
   font: 600 12.5px/1 var(--font-ui);
+  transition:
+    scale var(--motion-press) var(--motion-ease-press),
+    background-color var(--motion-instant) var(--motion-ease-standard);
+}
+
+.banner-action:active {
+  background: var(--key-accent-pressed);
+  scale: var(--motion-scale-press);
 }
 
 /* ----------------------------------------------------------- desktop */
@@ -872,17 +957,46 @@ dialog.sheet::backdrop {
 
 /* -------------------------------------------------------------- motion */
 
+/* EXP-MD7: suppress transitions while a theme change paints. Added at the
+   start of the change and removed by App after the new theme has painted. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* EXP-MT4 / Accessibility §8: reduced motion removes entrances, the error
+   shake and scale/distance movement. Colour and opacity pressed states and
+   all mathematical functionality remain. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: var(--motion-instant) !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: var(--motion-instant) !important;
+  }
+  .sheet-frame,
+  .banner,
+  .result[data-error="true"] {
+    animation: none !important;
   }
   .key:active,
-  .icon-button:active {
-    transform: none;
+  .icon-button:active:not(:disabled),
+  .mem-key:active:not([aria-disabled="true"]),
+  .text-button:active,
+  .segment:active,
+  .switch-hit:active,
+  .banner-action:active,
+  .history-action:active,
+  .history-calculation:active {
+    scale: 1 !important;
+  }
+  .switch::after {
+    transition: none !important;
+  }
+  .result[data-error="true"] {
+    translate: none !important;
   }
 }
 

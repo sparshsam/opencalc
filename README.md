@@ -82,6 +82,13 @@
 - Degree / radian modes, π and e, modulo
 - Scientific notation thresholds documented and tested
 
+### Motion, touch and accessibility
+
+- Restrained motion tokens: press compression, subtle sheet/banner entrances (from 0.97 scale), one brief validation shake for rejected calculations only
+- Full `prefers-reduced-motion` behaviour; `prefers-contrast: more` and `prefers-reduced-transparency: reduce` adaptations
+- Every control responds on contact, ≥ 44 px targets, keyboard and screen-reader support, native dialog focus management
+- Install guidance hidden once running as an installed app
+
 ### Memory and history
 
 - `MC`, `MR`, `M+`, `M−`, `MS` with a visible stored-memory indicator
@@ -142,6 +149,18 @@ tap **Reload**, so an unfinished calculation is never discarded.
 
 Full specification and audit findings: [docs/Engine.md](docs/Engine.md).
 
+## Kovina design standards
+
+OpenCalc implements the Kovina design disciplines (Form, Motion, Material, Touch, Sound,
+Presence, Access, Performance) as ongoing maintenance requirements. The applicable
+standards version, compliance matrix, recorded exceptions and pending verification tiers
+are documented in [docs/Compliance.md](docs/Compliance.md), the application's experience
+direction [docs/experience/direction.md](docs/experience/direction.md) and its acceptance
+record [docs/experience/acceptance-2027-01.md](docs/experience/acceptance-2027-01.md).
+Published standards baseline is **v1.2.0**; the eight-discipline design standard was
+applied from the unpublished **v1.3.0 draft** and formal v1.3.0 compliance is not claimed
+while it is unreleased.
+
 ---
 
 ## Privacy philosophy
@@ -166,7 +185,7 @@ Details: [docs/Security.md](docs/Security.md).
 | State         | `src/state/`    | Pure reducer for a calculator session, history and settings validation.                           |
 | Platform      | `src/platform/` | Capability detection, feedback (vibration/Web Audio), clipboard, storage, service-worker watcher. |
 | Interface     | `src/ui/`       | React components that only render and dispatch `CalcKey`s.                                        |
-| Design system | `src/styles/`   | Dark-first tokens, designed light palette, 36 verified contrast pairs, layout.                    |
+| Design system | `src/styles/`   | Dark-first tokens, designed light palette, canonical motion tokens, 72 verified contrast checks.  |
 
 Stack: React 19, TypeScript 6.0.3 (strict), Vite 8, Vitest 5, fast-check 5, ESLint 10,
 Prettier 3, Playwright 1.66. TypeScript is intentionally pinned to 6.0.3 for
@@ -194,7 +213,7 @@ npm run preview   # serve the production build on :4173
 npm run check         # prettier, eslint, tsc, contrast, vitest, build, PWA verify
 npm run e2e           # Playwright: Chromium, WebKit, Firefox
 npm test              # Vitest (engine, audit, property, reference, reducer, UI)
-npm run contrast      # 36 WCAG contrast pairs
+npm run contrast      # 72 WCAG contrast checks (18 pairs × 4 palettes)
 npm run icons         # regenerate PWA icons from scripts/generate-icons.js
 npm run verify        # production build PWA/offline verification
 ```
@@ -223,9 +242,10 @@ where `navigator.vibrate` genuinely exists. See [docs/Platform.md](docs/Platform
 
 ## Known limitations
 
-- **Physical iPhone acceptance is pending owner verification.** Automated WebKit
-  engineering runs in CI, and responsive layouts were verified by viewport emulation,
-  but no physical device test has been recorded for v0.1.0.
+- **Physical iPhone acceptance is pending owner verification** for v0.1.1 (v0.1.0 was
+  reviewed and approved by the owner in a desktop browser and an iPhone browser, without
+  a formal device checklist). Automated WebKit runs in CI and layouts were verified by
+  viewport emulation; tier 3/4 verification remains with the owner.
 - Negative-base fractional powers such as `(-8)^(1/3)` report a domain error; use
   `3 ʸ√ -8` → `−2` (documented policy).
 - `0^0 = 1` by convention.
@@ -237,12 +257,14 @@ where `navigator.vibrate` genuinely exists. See [docs/Platform.md](docs/Platform
 - No custom domain yet: `calc.kovina.org` is reserved for after owner review.
 - WebKit is exercised in CI only; local WebKit could not launch without host libraries
   requiring `sudo` on the authoring machine.
+- Kovina design standards v1.3.0 are an unpublished draft; compliance is recorded against
+  the published v1.2.0 baseline plus the draft disciplines as applied by the owner brief.
 
 ---
 
 ## Roadmap
 
-- Owner acceptance on a physical iPhone; address any findings before v0.2.0.
+- Owner acceptance on a physical iPhone for v0.1.1 (motion, theme switching, reduced motion, sound, installed guidance); address any findings before v0.2.0.
 - Configure `calc.kovina.org` after review.
 - Optional: localisation and RTL logical properties.
 - Native wrappers (iOS, Android, Windows, macOS, Linux) reusing `src/engine`,

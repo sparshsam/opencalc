@@ -151,6 +151,39 @@ function repeatExpression(before: CalcState): string | null {
   return `${before.result}${OP_TEXT[op]}${renderAst(before.repeat.right, OP_PREC[op] ?? 0, true)}`;
 }
 
+/* ---------- theme application (EXP-MD7) ---------- */
+
+let themeSwitchGeneration = 0;
+
+/** Runs callback after the next paint (double rAF) with a timer fallback. */
+function afterNextPaint(callback: () => void): void {
+  if (typeof window === "undefined") return;
+  if (typeof window.requestAnimationFrame === "function") {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(callback);
+    });
+  } else {
+    window.setTimeout(callback, 0);
+  }
+}
+
+function applyResolvedTheme(resolved: "light" | "dark"): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  if (root.dataset.theme !== resolved) {
+    // Suppress transitions while the new palette paints, then restore them.
+    root.classList.add("theme-switching");
+    root.dataset.theme = resolved;
+    const generation = ++themeSwitchGeneration;
+    afterNextPaint(() => {
+      if (themeSwitchGeneration === generation) root.classList.remove("theme-switching");
+    });
+  }
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", resolved === "light" ? "#f4f2ec" : "#0e100f");
+}
+
 export function App() {
   const [store] = useState<KeyValueStore>(() => createLocalStore());
   const [capabilities] = useState(() => detectCapabilities());
@@ -168,6 +201,7 @@ export function App() {
   const [sheet, setSheet] = useState<null | "history" | "settings">(null);
   const [copied, setCopied] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [errorPulse, setErrorPulse] = useState(0);
   const [updateReady, setUpdateReady] = useState(false);
   const copyTimer = useRef<number | null>(null);
   // Last input modality: Tab means keyboard focus; pointer clicks mean the
@@ -214,12 +248,9 @@ export function App() {
         ? window.matchMedia("(prefers-color-scheme: light)")
         : null;
     const apply = () => {
-      const resolved =
+      const resolved: "light" | "dark" =
         settings.theme === "system" ? (mq?.matches ? "light" : "dark") : settings.theme;
-      document.documentElement.dataset.theme = resolved;
-      document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", resolved === "light" ? "#f4f2ec" : "#0e100f");
+      applyResolvedTheme(resolved);
     };
     apply();
     if (settings.theme === "system" && mq) {
@@ -321,6 +352,10 @@ export function App() {
       }
       for (const event of outcome.events) feedback.emit(event);
 
+      if (outcome.events.includes("error")) {
+        // One validation pulse per rejected submission (EXP-MD3).
+        setErrorPulse((pulse) => pulse + 1);
+      }
       if (next.error && next.error !== before.error) {
         announce(`Error: ${next.error}`);
       } else if (key.kind === "equals" && next.evaluated && outcome.events.includes("result")) {
@@ -603,6 +638,7 @@ export function App() {
           preview={isPreview}
           canCopy={canCopy}
           copied={copied}
+          errorPulse={errorPulse}
           onCopy={() => void handleCopy()}
           decimalSeparator={settings.decimalSeparator}
         />

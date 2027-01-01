@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { App } from "../src/ui/App";
 
 beforeAll(() => {
@@ -274,5 +274,89 @@ describe("calculator UI", () => {
     press("Equals");
     // The calculator still works with the in-memory fallback.
     expect(screen.getByRole("button", { name: "Scientific keypad" })).toBeTruthy();
+  });
+});
+
+describe("design disciplines — interaction refinement", () => {
+  it("suppresses transitions while a theme change paints and restores them afterwards", async () => {
+    render(<App />);
+    const root = document.documentElement;
+    press("Settings");
+
+    fireEvent.click(screen.getByRole("radio", { name: "Dark" }));
+    expect(root.dataset.theme).toBe("dark");
+    expect(root.classList.contains("theme-switching")).toBe(true);
+    await waitFor(() => expect(root.classList.contains("theme-switching")).toBe(false));
+
+    // Rapid repeated switching still settles cleanly with the last choice applied.
+    fireEvent.click(screen.getByRole("radio", { name: "Light" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Dark" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Light" }));
+    expect(root.dataset.theme).toBe("light");
+    await waitFor(() => expect(root.classList.contains("theme-switching")).toBe(false));
+    expect(root.dataset.theme).toBe("light");
+  });
+
+  it("replays the validation pulse per rejected submission without corrupting state", () => {
+    const { container } = render(<App />);
+    typeText("1");
+    press("Divide");
+    typeText("0");
+    press("Equals");
+    const firstError = container.querySelector(".result[data-error='true']");
+    expect(firstError?.textContent).toContain("Cannot divide by zero");
+
+    // Incomplete typing is not an error state and never receives a pulse.
+    press("Clear");
+    typeText("2");
+    press("Plus");
+    expect(container.querySelector(".result[data-error='true']")).toBeNull();
+
+    // A second rejected submission remounts the error node so the shake replays.
+    press("Clear");
+    typeText("1");
+    press("Divide");
+    typeText("0");
+    press("Equals");
+    const secondError = container.querySelector(".result[data-error='true']");
+    expect(secondError).not.toBeNull();
+    expect(secondError).not.toBe(firstError);
+    expect(secondError?.textContent).toContain("Cannot divide by zero");
+
+    // Error state is recoverable and calculations remain correct.
+    press("Clear");
+    typeText("4");
+    press("Plus");
+    typeText("4");
+    press("Equals");
+    expect(resultText(container)).toBe("8");
+  });
+
+  it("hides install guidance once running as an installed application (EXP-W22)", () => {
+    const first = render(<App />);
+    press("Settings");
+    expect(screen.getByText(/Install OpenCalc|Install on iPhone/)).toBeTruthy();
+    press("Close");
+    first.unmount();
+    cleanup();
+
+    const original = window.matchMedia;
+    vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
+      matches: query.includes("display-mode: standalone"),
+      media: query,
+      onchange: null,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+    }));
+    try {
+      render(<App />);
+      press("Settings");
+      expect(screen.queryByText(/Install OpenCalc|Install on iPhone/)).toBeNull();
+    } finally {
+      window.matchMedia = original;
+    }
   });
 });
