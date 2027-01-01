@@ -1,0 +1,100 @@
+/*
+  OpenCalc design tokens.
+  Dark is the default surface; light is its own palette, not an inversion.
+  Contrast pairs are verified by scripts/contrast.mjs (see docs/Design.md).
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0e100f;
+  --surface: #141715;
+  --key: #1b1f1c;
+  --key-hover: #232823;
+  --key-pressed: #2a302b;
+  --key-fn: #171a18;
+  --key-fn-hover: #1e2220;
+  --key-fn-pressed: #252b27;
+  --key-op: #16241a;
+  --key-op-hover: #1c2e21;
+  --key-op-pressed: #233829;
+  --key-accent: #0a8a1b;
+  --key-accent-hover: #0c9a1f;
+  --key-accent-pressed: #086e15;
+
+  /* Ink */
+  --text: #f3f5f3;
+  --text-secondary: #a7afa8;
+  --text-muted: #838b84;
+  --text-on-accent: #ffffff;
+  --accent: #37ab48;
+  --accent-quiet: rgba(55, 171, 72, 0.14);
+  --error: #ff8a7a;
+  --error-quiet: rgba(255, 138, 122, 0.12);
+
+  /* Lines & elevation */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(0, 0, 0, 0.62);
+
+  /* Type */
+  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeric: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-key: 18px;
+  --radius-panel: 22px;
+  --radius-chip: 999px;
+
+  /* Motion */
+  --dur-press: 90ms;
+  --dur-panel: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Keys sized for thumbs but never below 44px (WCAG 2.2 / Apple HIG). */
+  --key-min: 48px;
+  --gap-key: 8px;
+  --calculator-width: 412px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f2ec;
+  --surface: #ece9e1;
+  --key: #fcfbf8;
+  --key-hover: #f6f3eb;
+  --key-pressed: #e7e2d7;
+  --key-fn: #ece9e1;
+  --key-fn-hover: #e6e2d8;
+  --key-fn-pressed: #dcd7cb;
+  --key-op: #e2eee0;
+  --key-op-hover: #d9e9d7;
+  --key-op-pressed: #cfe2cc;
+  --key-accent: #077a15;
+  --key-accent-hover: #066a12;
+  --key-accent-pressed: #055a0f;
+
+  --text: #131613;
+  --text-secondary: #4e554f;
+  --text-muted: #59615a;
+  --text-on-accent: #ffffff;
+  --accent: #066a12;
+  --accent-quiet: rgba(7, 122, 21, 0.1);
+  --error: #b3261e;
+  --error-quiet: rgba(179, 38, 30, 0.1);
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --shadow-sheet: 0 24px 60px rgba(31, 41, 33, 0.18);
+  --scrim: rgba(20, 23, 20, 0.4);
+}
