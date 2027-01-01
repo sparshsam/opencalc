@@ -51,9 +51,9 @@ byte-identical to `CLAUDE.md`.**
 
 **Verified results (2026-01-01)**
 
-- `npm run check` green: format, lint, typecheck, contrast 36/36, **210 Vitest tests**
+- `npm run check` green: format, lint, typecheck, contrast 36/36, **211 Vitest tests**
   (44 engine, 81 independent reference, 9 property suites, 42 reducer, 22 audit,
-  12 UI), production build (194,682 gzip bytes excluding `sw.js`, budget 200,000),
+  13 UI), production build (194,682 gzip bytes excluding `sw.js`, budget 200,000),
   PWA verification.
 - `npm run e2e`: Chromium **32/32**, Firefox **29 passed / 3 skipped** (2 synthetic
   clipboard-paste tests unsupported by the engine; screenshots are Chromium-only).

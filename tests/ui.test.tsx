@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { App } from "../src/ui/App";
 
 beforeAll(() => {
@@ -84,6 +84,17 @@ describe("calculator UI", () => {
     press("Settings");
     fireEvent.keyDown(window, { key: "9" });
     expect(resultText(container)).toBe("56");
+  });
+
+  it("processes a burst of key events that arrives before a re-render", () => {
+    const { container } = render(<App />);
+    act(() => {
+      for (const key of ["1", "2", "+", "7"]) {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key }));
+      }
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    });
+    expect(resultText(container)).toBe("19");
   });
 
   it("lets a focused button keep its Enter activation", () => {

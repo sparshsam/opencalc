@@ -16,10 +16,10 @@ npm run e2e     # Playwright against the production build (vite preview)
 | `tests/engine.properties.test.ts` | 9 property suites | fast-check with hundreds of generated cases: exact BigInt addition/multiplication, subtraction identity, division round-trip, precedence identities, percentage identities, display round-trip                    |
 | `tests/calculator.test.ts`        |                42 | Reducer rules: entry, operators, equals/repeat, percentages, parentheses, sign, backspace/clear, scientific keys, memory, paste/insert, modes, feedback events, token rendering                                   |
 | `tests/audit.test.ts`             |                22 | Takeover audit regressions: exact cancellation, noise suppression, small results, notation consistency, precision reuse, angle boundaries, domain errors, malformed input, resource bounds, keypad function scope |
-| `tests/ui.test.tsx`               |                12 | jsdom + Testing Library: rendering, keypad flows, live preview, keyboard, errors, memory, scientific mode, copy, history actions, settings/reset, capability gating, corrupt/blocked storage                      |
+| `tests/ui.test.tsx`               |                12 | jsdom + Testing Library: rendering, keypad flows, live preview, keyboard, burst key events, errors, memory, scientific mode, copy, history actions, settings/reset, capability gating, corrupt/blocked storage    |
 
-**Total: 210 passing tests in 6 files.** (The Hermes handover baseline was 176 in the
-first four files; the takeover added 22 audit and 12 UI tests.)
+**Total: 211 passing tests in 6 files.** (The Hermes handover baseline was 176 in the
+first four files; the takeover added 22 audit and 13 UI tests.)
 
 `node scripts/contrast.mjs` verifies **36 WCAG contrast pairs** across both themes.
 

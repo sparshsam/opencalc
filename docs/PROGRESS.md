@@ -20,7 +20,7 @@ this file remains as the delivery history.
 | --- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | 0   | Recovery and protection                            | Checkpoint `a906825`; `.gitignore` added                                                                 |
 | 1   | Baseline reproduced                                | 176/176 tests, tsc clean, 36/36 contrast                                                                 |
-| 2   | Complete calculator UI                             | `13d9e44` — Display, keypads, memory, history, settings, App, main; 12 UI tests                          |
+| 2   | Complete calculator UI                             | `13d9e44` — Display, keypads, memory, history, settings, App, main; UI tests                             |
 | 3   | Mathematical and interaction audit                 | `a47ef73` + regression suites; see below                                                                 |
 | 4   | PWA and offline infrastructure                     | `d219ef5` — manifest, icons, SW generation, verification, e2e, tooling                                   |
 | 5   | Visual, accessibility and cross-browser refinement | Screenshots inspected; layout/a11y e2e; Chromium 32/32, Firefox 29 pass/3 skip; WebKit configured for CI |
@@ -44,7 +44,7 @@ this file remains as the delivery history.
 
 ## Final verification snapshot (2026-01-01)
 
-- `npm run check`: pass (format, lint, typecheck, contrast 36/36, 210 tests, build,
+- `npm run check`: pass (format, lint, typecheck, contrast 36/36, 211 tests, build,
   194,682 gzip bytes excluding sw.js, PWA verification, offline VM simulation).
 - `npm run e2e`: Chromium 32/32; Firefox 29 passed / 3 skipped (2 synthetic-clipboard
   tests; screenshots Chromium-only). WebKit runs in CI (local host libs unavailable:

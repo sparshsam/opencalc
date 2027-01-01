@@ -85,6 +85,9 @@ test.describe("persistence and offline", () => {
     await page.keyboard.type("7+8");
     await page.keyboard.press("Enter");
     await press(page, "Memory store");
+    // Persistence runs in effects after render; wait for the writes before reloading.
+    await page.waitForFunction(() => localStorage.getItem("opencalc.memory.v1") === "15");
+    await page.waitForFunction(() => localStorage.getItem("opencalc.history.v1") !== null);
 
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");

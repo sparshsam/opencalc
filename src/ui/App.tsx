@@ -173,6 +173,11 @@ export function App() {
   // Last input modality: Tab means keyboard focus; pointer clicks mean the
   // focused button is just a leftover from the click (e.g. dialog return).
   const inputModality = useRef<"pointer" | "keyboard">("keyboard");
+  // Synchronous mirrors of calc/settings. React state updates are async, so
+  // rapid key events (e.g. synthetic typing on WebKit) must read the latest
+  // values from refs instead of a stale closure.
+  const calcRef = useRef(calc);
+  const settingsRef = useRef(settings);
 
   const [feedback] = useState(() =>
     createFeedback(capabilities, { haptics: settings.haptics, sound: settings.sound }),
@@ -226,10 +231,14 @@ export function App() {
 
   /* ---------- settings -> calculator angle unit ---------- */
   const applySettings = useCallback((patch: Partial<Settings>) => {
-    setSettings((current) => ({ ...current, ...patch }));
+    const nextSettings = { ...settingsRef.current, ...patch };
+    settingsRef.current = nextSettings;
+    setSettings(nextSettings);
     const { angleUnit } = patch;
-    if (angleUnit !== undefined) {
-      setCalc((current) => (current.angleUnit === angleUnit ? current : { ...current, angleUnit }));
+    if (angleUnit !== undefined && calcRef.current.angleUnit !== angleUnit) {
+      const nextCalc = { ...calcRef.current, angleUnit };
+      calcRef.current = nextCalc;
+      setCalc(nextCalc);
     }
   }, []);
 
@@ -272,15 +281,17 @@ export function App() {
   /* ---------- dispatch ---------- */
   const dispatch = useCallback(
     (key: CalcKey) => {
-      const before = calc;
+      const before = calcRef.current;
+      const currentSettings = settingsRef.current;
       const outcome = press(before, key, {
         format: {
           angleUnit: before.angleUnit,
-          grouping: settings.grouping,
-          decimalSeparator: settings.decimalSeparator,
+          grouping: currentSettings.grouping,
+          decimalSeparator: currentSettings.decimalSeparator,
         },
       });
       const next = outcome.state;
+      calcRef.current = next;
 
       if (
         key.kind === "equals" &&
@@ -291,7 +302,7 @@ export function App() {
       ) {
         const expression = before.evaluated
           ? repeatExpression(before)
-          : renderTokens(before.tokens, settings.decimalSeparator);
+          : renderTokens(before.tokens, currentSettings.decimalSeparator);
         if (expression) {
           setHistory((entries) =>
             addHistoryEntry(
@@ -304,7 +315,9 @@ export function App() {
 
       setCalc(next);
       if (next.angleUnit !== before.angleUnit) {
-        setSettings((current) => ({ ...current, angleUnit: next.angleUnit }));
+        const nextSettings = { ...settingsRef.current, angleUnit: next.angleUnit };
+        settingsRef.current = nextSettings;
+        setSettings(nextSettings);
       }
       for (const event of outcome.events) feedback.emit(event);
 
@@ -333,7 +346,7 @@ export function App() {
         announce("Expression pasted");
       }
     },
-    [calc, settings, feedback, announce],
+    [feedback, announce],
   );
 
   /* ---------- keyboard ---------- */
@@ -367,7 +380,7 @@ export function App() {
       }
       let key: CalcKey | null = null;
       if (k.length === 1 && k >= "0" && k <= "9") key = { kind: "digit", value: k };
-      else if (k === "." || (k === "," && settings.decimalSeparator === ","))
+      else if (k === "." || (k === "," && settingsRef.current.decimalSeparator === ","))
         key = { kind: "decimal" };
       else if (k === "+") key = { kind: "operator", op: "+" };
       else if (k === "-") key = { kind: "operator", op: "-" };
@@ -390,7 +403,7 @@ export function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [dispatch, settings.decimalSeparator, sheet]);
+  }, [dispatch, sheet]);
 
   /* ---------- paste ---------- */
   useEffect(() => {
@@ -466,8 +479,12 @@ export function App() {
 
   /* ---------- settings & history handlers ---------- */
   const resetSettings = useCallback(() => {
-    setSettings({ ...DEFAULT_SETTINGS });
-    setCalc((current) => ({ ...current, angleUnit: DEFAULT_SETTINGS.angleUnit }));
+    const nextSettings = { ...DEFAULT_SETTINGS };
+    settingsRef.current = nextSettings;
+    setSettings(nextSettings);
+    const nextCalc = { ...calcRef.current, angleUnit: DEFAULT_SETTINGS.angleUnit };
+    calcRef.current = nextCalc;
+    setCalc(nextCalc);
     announce("Preferences reset to defaults");
   }, [announce]);
 
