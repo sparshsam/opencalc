@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openApp } from "./helpers";
 
 const result = (page: Page) => page.locator(".result");
 
@@ -8,7 +9,7 @@ async function press(page: Page, name: string) {
 
 test.describe("keyboard and paste", () => {
   test("supports physical keyboard, numeric keypad keys and clipboard paste", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.keyboard.type("12+7");
     await page.keyboard.press("Enter");
     await expect(result(page)).toHaveText("19");
@@ -47,7 +48,7 @@ test.describe("keyboard and paste", () => {
   });
 
   test("ignores unsupported paste text without losing the expression", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.keyboard.type("9");
     const dispatched = await page.evaluate(() => {
       try {
@@ -76,11 +77,13 @@ test.describe("keyboard and paste", () => {
 
 test.describe("persistence and offline", () => {
   test("persists settings, memory and history across reloads", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("radio", { name: "Light" }).click();
     await page.getByRole("radio", { name: "Degrees" }).click();
     await page.getByRole("button", { name: "Close" }).click();
+    // Keys are ignored while a modal is open; wait for the sheet to unmount.
+    await expect(page.getByRole("dialog")).toHaveCount(0);
 
     await page.keyboard.type("7+8");
     await page.keyboard.press("Enter");

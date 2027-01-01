@@ -416,7 +416,12 @@ export function App() {
       dispatch({ kind: "paste", text });
     };
     window.addEventListener("paste", onPaste);
-    return () => window.removeEventListener("paste", onPaste);
+    // Signals that the app is mounted and every input listener is attached.
+    document.documentElement.dataset.ready = "true";
+    return () => {
+      window.removeEventListener("paste", onPaste);
+      delete document.documentElement.dataset.ready;
+    };
   }, [dispatch, sheet]);
 
   /* ---------- derived display ---------- */

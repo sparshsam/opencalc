@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openApp } from "./helpers";
 
 const VIEWPORTS: {
   name: string;
@@ -80,7 +81,7 @@ test.describe("responsive layouts", () => {
 
   test("landscape phones keep the calculator usable", async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
-    await page.goto("/");
+    await openApp(page);
     await page.keyboard.type("6*7");
     await page.keyboard.press("Enter");
     await expect(page.locator(".result")).toHaveText("42");
