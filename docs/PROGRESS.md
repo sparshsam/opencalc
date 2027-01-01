@@ -116,7 +116,18 @@ findings become a `v0.1.x` patch release.
 
 ## Release
 
-- Branch `feat/v0.1.1-design-refinement` → PR → CI `verify` → merge → Vercel production
-  re-verified → tag `v0.1.1` → GitHub release.
+- PR #3 (`feat/v0.1.1-design-refinement`) CI run `53214106763`: **verified green** —
+  `npm run check` + Playwright Chromium/Firefox/WebKit e2e: **112 passed, 2 skipped
+  (expected), 0 flaky** + `npm audit`. Earlier PR run exposed one WebKit frame-timing
+  race in the new press assertion; fixed by polling while the button is held (`2af27c1`).
+- PR #3 merged into `main` at **`2f64283`**; Vercel production deployment Ready for
+  `2f64283` and verified live in a fresh logged-out browser: HTTP 200 with CSP/security
+  headers; SW `opencalc-v0.1.1-9edb13dbccda9596`; `/theme-init.js` 200; `2 + 3 = 5`;
+  `200 + 10% = 220`; computed key transition `scale, background-color` `0.15s, 0.05s`;
+  error animation `result-shake` `0.36s`; offline `6 × 7 = 42`; 0 AudioContexts before
+  opt-in; manifest standalone; requests same-origin only; zero console errors.
+- This verification-record commit follows through a second PR; tag `v0.1.1` and the
+  GitHub release are created on the resulting `main` commit (application bundle and
+  service-worker hash unchanged by docs-only edits).
 - Pending owner: physical iPhone acceptance for v0.1.1 (checklist in `docs/Release.md`);
   custom domain `calc.kovina.org` remains deliberately unconfigured.

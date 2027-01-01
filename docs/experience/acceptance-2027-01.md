@@ -111,7 +111,18 @@ automated verification.
 No discipline is rated 5★ (no exemplar artefact claim). Legal/social criteria (A1, A2,
 A4, A7, A10, A12, A13, A15, A16, A20, A21, A22) at device/owner tiers are unavailable.
 
-## 7. Adoption level
+## 7. Post-merge production verification (tier 2)
+
+After PR #3 merged (`2f64283`), a fresh logged-out browser verified the live v0.1.1
+deployment at https://opencalc-nine.vercel.app/: HTTP 200 with CSP and security headers;
+service worker `opencalc-v0.1.1-9edb13dbccda9596` controlling the page; `/theme-init.js`
+served 200; `2 + 3 = 5` and `200 + 10% = 220`; key transition `scale, background-color`
+over `0.15s, 0.05s`; validation error animation `result-shake` `0.36s`; offline reload
+`6 × 7 = 42`; zero `AudioContext` instances before enabling sound; standalone manifest
+with 192/512 icons; all requests same-origin; zero console errors. CI `verify` on PR #3
+(Chrome, Firefox, WebKit) reported 112 passed, 2 expected skips, 0 flaky.
+
+## 8. Adoption level
 
 **L1 (Baseline)** — non-waivable requirements pass; every applicable criterion is
 verified at its achievable tier or recorded unavailable with a reproducer; no
