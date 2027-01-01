@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openApp } from "./helpers";
 
 const result = (page: Page) => page.locator(".result");
 const expression = (page: Page) => page.locator(".expression");
@@ -24,7 +25,7 @@ async function clearAll(page: Page) {
 
 test.describe("standard calculator", () => {
   test("evaluates arithmetic, decimal precision and typographic operators", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await expect(result(page)).toHaveText("0");
 
     await digits(page, "0.1");
@@ -46,7 +47,7 @@ test.describe("standard calculator", () => {
   });
 
   test("applies contextual percentages", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "200");
     await press(page, "Plus");
     await digits(page, "10");
@@ -64,7 +65,7 @@ test.describe("standard calculator", () => {
   });
 
   test("supports repeated equals, parentheses, sign, backspace and clear", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "2");
     await press(page, "Plus");
     await digits(page, "3");
@@ -99,7 +100,7 @@ test.describe("standard calculator", () => {
   });
 
   test("shows understandable errors and recovers cleanly", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "1");
     await press(page, "Divide");
     await digits(page, "0");
@@ -117,7 +118,7 @@ test.describe("standard calculator", () => {
   });
 
   test("shows a live preview while typing and scales long results", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "1234567890123456");
     await expect(result(page)).toHaveAttribute("data-preview", "true");
     const smallSize = await result(page).evaluate((el) =>
@@ -132,7 +133,7 @@ test.describe("standard calculator", () => {
   });
 
   test("completes memory operations", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "5");
     await press(page, "Memory store");
     await expect(page.locator(".chips")).toContainText("M");
@@ -150,7 +151,7 @@ test.describe("standard calculator", () => {
 
   test("copies the result", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "2");
     await press(page, "Plus");
     await digits(page, "3");
@@ -163,7 +164,7 @@ test.describe("standard calculator", () => {
 test.describe("scientific calculator", () => {
   test("is reachable in portrait and computes functions", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await openApp(page);
     await page.getByRole("button", { name: "Scientific keypad" }).click();
     await expect(page.getByRole("group", { name: "Scientific functions" })).toBeVisible();
 
@@ -225,7 +226,7 @@ test.describe("scientific calculator", () => {
   });
 
   test("switches angle units, second functions and scientific notation", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.getByRole("button", { name: "Scientific keypad" }).click();
     await expect(page.locator(".chips")).toContainText("DEG");
     await press(page, "Degrees. Switch to radians");
@@ -265,7 +266,7 @@ test.describe("scientific calculator", () => {
 
 test.describe("history", () => {
   test("records, reuses, restores, deletes and clears calculations", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await digits(page, "2");
     await press(page, "Plus");
     await digits(page, "3");
@@ -304,7 +305,7 @@ test.describe("history", () => {
 
 test.describe("settings", () => {
   test("changes theme, number format, angle unit and resets", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.getByRole("button", { name: "Settings" }).click();
     const dialog = page.getByRole("dialog", { name: "Settings" });
     await expect(dialog).toBeVisible();
@@ -348,7 +349,7 @@ test.describe("settings", () => {
     page,
     browserName,
   }) => {
-    await page.goto("/");
+    await openApp(page);
     const supported = await page.evaluate(() => typeof navigator.vibrate === "function");
     await page.getByRole("button", { name: "Settings" }).click();
     const dialog = page.getByRole("dialog", { name: "Settings" });

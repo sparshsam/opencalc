@@ -102,7 +102,7 @@ test.describe("persistence and offline", () => {
   });
 
   test("turning history persistence off removes stored history", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.keyboard.type("2+2");
     await page.keyboard.press("Enter");
     await page.getByRole("button", { name: "Settings" }).click();
@@ -112,7 +112,7 @@ test.describe("persistence and offline", () => {
   });
 
   test("starts offline and calculates offline after the first load", async ({ page, context }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, {
       timeout: 10_000,
@@ -126,7 +126,7 @@ test.describe("persistence and offline", () => {
     await expect(result(page)).toHaveText("42");
 
     // A hard navigation to the root also works offline.
-    await page.goto("/");
+    await openApp(page);
     await expect(result(page)).toHaveText("0");
     await context.setOffline(false);
   });
@@ -134,7 +134,7 @@ test.describe("persistence and offline", () => {
 
 test.describe("production metadata", () => {
   test("serves manifest, icons, service worker and licence files", async ({ page, request }) => {
-    await page.goto("/");
+    await openApp(page);
     const manifest = await request.get("/manifest.webmanifest");
     expect(manifest.ok()).toBeTruthy();
     const body = await manifest.json();

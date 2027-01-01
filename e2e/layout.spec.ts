@@ -48,7 +48,7 @@ test.describe("responsive layouts", () => {
       page,
     }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.goto("/");
+      await openApp(page);
       const standard = await calculatorMetrics(page);
       expect(standard.documentWidth, "no horizontal overflow").toBeLessThanOrEqual(
         standard.viewportWidth,
@@ -91,7 +91,7 @@ test.describe("responsive layouts", () => {
 test.describe("themes", () => {
   test("light and dark themes both render with readable tokens", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await openApp(page);
     await page.getByRole("button", { name: "Settings" }).click();
     await page.getByRole("radio", { name: "Light" }).click();
     await page.getByRole("button", { name: "Close" }).click();
@@ -110,7 +110,7 @@ test.describe("themes", () => {
 
 test.describe("accessibility basics", () => {
   test("every control has an accessible name and the live region is polite", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     await page.getByRole("button", { name: "Scientific keypad" }).click();
     const anonymous = await page.evaluate(() => {
       const controls = [
@@ -128,7 +128,7 @@ test.describe("accessibility basics", () => {
   });
 
   test("dialog sheets trap focus and restore it on Escape", async ({ page }) => {
-    await page.goto("/");
+    await openApp(page);
     const settingsButton = page.getByRole("button", { name: "Settings" });
     await settingsButton.focus();
     await page.keyboard.press("Enter");
@@ -145,7 +145,7 @@ test.describe("documentation screenshots", () => {
   test("captures representative product screenshots", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "screenshots are curated on chromium");
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await openApp(page);
 
     const setTheme = async (name: "Light" | "Dark") => {
       await page.getByRole("button", { name: "Settings" }).click();
