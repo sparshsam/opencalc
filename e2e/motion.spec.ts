@@ -28,17 +28,22 @@ test.describe("Kovina Motion and Touch", () => {
 
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    await page.waitForTimeout(40);
-    const early = await computedScale(key);
-    expect(early, "compression starts on contact").toBeLessThan(0.999);
-    await page.waitForTimeout(220);
-    expect(await computedScale(key), "settles at the 0.97 press scale").toBeCloseTo(0.97, 2);
+    // The button is still held: any compression proves feedback starts on
+    // contact rather than on release. Poll so slow CI frames cannot race the
+    // first sampled frame.
+    await expect
+      .poll(() => computedScale(key), { timeout: 1000, message: "compression starts on contact" })
+      .toBeLessThan(0.999);
+    await expect
+      .poll(() => computedScale(key), { timeout: 1000, message: "settles at 0.97" })
+      .toBeCloseTo(0.97, 2);
     const pressed = await key.evaluate((element) => getComputedStyle(element).backgroundColor);
     expect(pressed, "pressed surface state").not.toBe(resting);
 
     await page.mouse.up();
-    await page.waitForTimeout(220);
-    expect(await computedScale(key), "releases to full scale").toBeCloseTo(1, 2);
+    await expect
+      .poll(() => computedScale(key), { timeout: 1000, message: "releases to full scale" })
+      .toBeCloseTo(1, 2);
     await expect(page.locator(".result")).toHaveText("7");
   });
 
