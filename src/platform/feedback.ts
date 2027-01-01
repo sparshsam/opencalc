@@ -59,7 +59,8 @@ class ClickSynth {
     if (this.context) return this.context;
     if (this.failed || typeof window === "undefined") return null;
     const Ctor =
-      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) {
       this.failed = true;
       return null;

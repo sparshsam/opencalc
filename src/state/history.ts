@@ -26,7 +26,10 @@ export function createHistoryEntry(
   return { id: `${createdAt.toString(36)}-${random}`, expression, result, plain, createdAt };
 }
 
-export function addHistoryEntry(entries: readonly HistoryEntry[], entry: HistoryEntry): HistoryEntry[] {
+export function addHistoryEntry(
+  entries: readonly HistoryEntry[],
+  entry: HistoryEntry,
+): HistoryEntry[] {
   return [entry, ...entries].slice(0, HISTORY_LIMIT);
 }
 

@@ -38,7 +38,8 @@ class Parser {
     const node = this.parseExpression();
     if (this.index < this.tokens.length) {
       const token = this.tokens[this.index];
-      if (token?.type === "rparen") throw new CalcError("syntax", "Unexpected closing parenthesis.");
+      if (token?.type === "rparen")
+        throw new CalcError("syntax", "Unexpected closing parenthesis.");
       throw new CalcError("syntax", "Two values appear next to each other without an operator.");
     }
     return node;

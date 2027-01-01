@@ -118,7 +118,10 @@ describe("property: percentage identities", () => {
       fc.property(decimalArb, fc.integer({ min: -100, max: 100 }), (a, b) => {
         expect(valueOf(`${b}%`).minus(new Decimal(b).div(100)).abs().lt(1e-25)).toBe(true);
         expect(
-          valueOf(`${a} × ${b}%`).minus(valueOf(`${a} × ${b} ÷ 100`)).abs().lt(1e-14),
+          valueOf(`${a} × ${b}%`)
+            .minus(valueOf(`${a} × ${b} ÷ 100`))
+            .abs()
+            .lt(1e-14),
         ).toBe(true);
       }),
       { numRuns: 200 },
@@ -137,7 +140,8 @@ describe("property: display round trip", () => {
         if (!reparsed.ok) throw new Error("unexpected failure");
         expect(reparsed.value.equals(new Decimal(plain))).toBe(true);
         expect(
-          formatValue(reparsed.value, options).display === formatValue(outcome.value, options).display,
+          formatValue(reparsed.value, options).display ===
+            formatValue(outcome.value, options).display,
         ).toBe(true);
       }),
       { numRuns: 200 },

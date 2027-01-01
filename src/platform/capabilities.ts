@@ -30,18 +30,25 @@ export function detectCapabilities(): Capabilities {
   const ios =
     /iP(hone|ad|od)/.test(ua) ||
     // iPadOS 13+ reports a desktop Mac user agent with touch support.
-    (typeof navigator !== "undefined" && navigator.platform === "MacIntel" && (navigator.maxTouchPoints ?? 0) > 1);
+    (typeof navigator !== "undefined" &&
+      navigator.platform === "MacIntel" &&
+      (navigator.maxTouchPoints ?? 0) > 1);
   const standalone =
     typeof window !== "undefined" &&
     (window.matchMedia?.("(display-mode: standalone)").matches ||
-      (typeof navigator !== "undefined" && (navigator as Navigator & { standalone?: boolean }).standalone === true));
+      (typeof navigator !== "undefined" &&
+        (navigator as Navigator & { standalone?: boolean }).standalone === true));
   const vibration =
     typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && !ios;
   const audio =
     typeof window !== "undefined" &&
-    Boolean(window.AudioContext ?? (window as unknown as { webkitAudioContext?: unknown }).webkitAudioContext);
+    Boolean(
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: unknown }).webkitAudioContext,
+    );
   const clipboard =
-    typeof navigator !== "undefined" && Boolean(navigator.clipboard && typeof navigator.clipboard.writeText === "function");
+    typeof navigator !== "undefined" &&
+    Boolean(navigator.clipboard && typeof navigator.clipboard.writeText === "function");
   const serviceWorker = typeof navigator !== "undefined" && "serviceWorker" in navigator;
   const touch =
     typeof window !== "undefined" && (window.matchMedia?.("(pointer: coarse)").matches ?? false);

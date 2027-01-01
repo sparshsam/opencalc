@@ -38,7 +38,8 @@ export interface ParsedSettings {
 
 /** Validates stored settings field by field; unknown or invalid values fall back. */
 export function parseSettings(raw: unknown): ParsedSettings {
-  if (typeof raw !== "object" || raw === null) return { settings: { ...DEFAULT_SETTINGS }, repaired: true };
+  if (typeof raw !== "object" || raw === null)
+    return { settings: { ...DEFAULT_SETTINGS }, repaired: true };
   const input = raw as Record<string, unknown>;
   let repaired = false;
   const pick = <T>(value: unknown, allowed: readonly T[], fallback: T): T => {

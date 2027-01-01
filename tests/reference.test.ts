@@ -81,7 +81,8 @@ const references: [string, string][] = [
 describe("independent reference values (15 significant digits)", () => {
   it.each(references)("%s → %s", (expression, expected) => {
     const outcome = calculateText(expression, options);
-    if (!outcome.ok) throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
+    if (!outcome.ok)
+      throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
     expect(outcome.formatted.display).toBe(expected);
   });
 });
@@ -103,7 +104,8 @@ describe("exact trigonometric landmarks", () => {
     ["tan(360)", "0"],
   ])("%s → %s", (expression, expected) => {
     const outcome = calculateText(expression, options);
-    if (!outcome.ok) throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
+    if (!outcome.ok)
+      throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
     expect(outcome.formatted.display).toBe(expected);
   });
 

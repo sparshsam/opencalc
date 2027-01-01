@@ -4,7 +4,13 @@
  * anything; the parser only ever consumes the token data structure.
  */
 import { CalcError, MESSAGES } from "./errors";
-import { MAX_EXPRESSION_LENGTH, MAX_TOKENS, type ConstName, type FnName, type Token } from "./tokens";
+import {
+  MAX_EXPRESSION_LENGTH,
+  MAX_TOKENS,
+  type ConstName,
+  type FnName,
+  type Token,
+} from "./tokens";
 
 const FN_ALIASES: Record<string, FnName> = {
   sin: "sin",
@@ -84,7 +90,10 @@ export function lex(text: string): Token[] {
     if (isDigit(ch) || ch === ".") {
       let j = i;
       let seenDot = false;
-      while (j < source.length && (isDigit(source.charAt(j)) || (source.charAt(j) === "." && !seenDot))) {
+      while (
+        j < source.length &&
+        (isDigit(source.charAt(j)) || (source.charAt(j) === "." && !seenDot))
+      ) {
         if (source.charAt(j) === ".") seenDot = true;
         j += 1;
       }
@@ -103,7 +112,8 @@ export function lex(text: string): Token[] {
       if (!numberText || numberText === "." || numberText === "0.") {
         throw new CalcError("syntax", MESSAGES.syntax);
       }
-      if (source.charAt(j) === ".") throw new CalcError("syntax", "A number contains two decimal points.");
+      if (source.charAt(j) === ".")
+        throw new CalcError("syntax", "A number contains two decimal points.");
       push({ type: "num", text: numberText });
       i = j;
       continue;
@@ -115,7 +125,9 @@ export function lex(text: string): Token[] {
       const word = source.slice(i, j).toLowerCase();
       // "sin⁻¹(" is the rendered form of the inverse functions.
       if (source.charAt(j) === "⁻" && source.charAt(j + 1) === "¹") {
-        const inverse = ({ sin: "asin", cos: "acos", tan: "atan" } as Record<string, FnName | undefined>)[word];
+        const inverse = (
+          { sin: "asin", cos: "acos", tan: "atan" } as Record<string, FnName | undefined>
+        )[word];
         if (inverse) {
           push({ type: "fn", name: inverse });
           i = j + 2;

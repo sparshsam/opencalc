@@ -138,8 +138,7 @@ function applyFunction(
     case "sqrt": {
       if (x.lt(0)) throw new CalcError("domain", MESSAGES.sqrtNegative);
       const value = guard(x.sqrt());
-      const sensitivity =
-        value.isZero() ? new Decimal("1e-100") : xError.div(value.abs().times(2));
+      const sensitivity = value.isZero() ? new Decimal("1e-100") : xError.div(value.abs().times(2));
       return { value, error: rel(value).plus(sensitivity) };
     }
     case "cbrt": {
@@ -246,11 +245,15 @@ function evaluateNode(node: Node, options: EvalOptions): Value {
           return {
             value,
             percent: false,
-            error: inner.error.times(inner.value.pow(2).abs()).times(3).plus(absoluteFallback(value)),
+            error: inner.error
+              .times(inner.value.pow(2).abs())
+              .times(3)
+              .plus(absoluteFallback(value)),
           };
         }
         case "inverse": {
-          if (inner.value.isZero()) throw new CalcError("division-by-zero", MESSAGES.divisionByZero);
+          if (inner.value.isZero())
+            throw new CalcError("division-by-zero", MESSAGES.divisionByZero);
           const value = guard(ONE.div(inner.value));
           return {
             value,
@@ -271,14 +274,18 @@ function evaluateNode(node: Node, options: EvalOptions): Value {
       let rhsError: Decimal;
       if (right.percent) {
         const hundredth = right.value.div(HUNDRED);
-        const scaled = (op === "+" || op === "-") ? hundredth.times(base) : hundredth;
+        const scaled = op === "+" || op === "-" ? hundredth.times(base) : hundredth;
         rhs = scaled;
         // The percentage scaling is itself a rounded computation, so it always
         // contributes a relative floor even when its inputs are exact.
         const scalingFloor = scaled.abs().times(ROUND_FLOOR);
         rhsError =
           op === "+" || op === "-"
-            ? right.error.div(HUNDRED).times(base.abs()).plus(hundredth.times(baseError)).plus(scalingFloor)
+            ? right.error
+                .div(HUNDRED)
+                .times(base.abs())
+                .plus(hundredth.times(baseError))
+                .plus(scalingFloor)
             : right.error.div(HUNDRED).plus(scalingFloor);
       } else {
         rhs = right.value;

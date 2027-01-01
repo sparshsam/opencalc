@@ -17,7 +17,8 @@ const lightBlock = css.slice(css.indexOf(':root[data-theme="light"]'));
 
 function tokens(block) {
   const out = {};
-  for (const match of block.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/gi)) out[match[1]] = match[2].trim();
+  for (const match of block.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/gi))
+    out[match[1]] = match[2].trim();
   return out;
 }
 
@@ -63,7 +64,8 @@ for (const [name, block] of [
   ["light", lightBlock],
 ]) {
   const palette = tokens(block);
-  if (!palette["--text-secondary"]) palette["--text-secondary"] = tokens(darkBlock)["--text-secondary"];
+  if (!palette["--text-secondary"])
+    palette["--text-secondary"] = tokens(darkBlock)["--text-secondary"];
   console.log(`\n${name.toUpperCase()}`);
   for (const [fg, bg, min, purpose] of PAIRS) {
     const a = palette[fg];

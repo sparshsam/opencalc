@@ -3,7 +3,12 @@
  * digits (ROUND_HALF_UP), trailing zeros are trimmed, and the notation is
  * chosen by decimal exponent: fixed for −6 … 20, scientific otherwise.
  */
-import { Decimal, DISPLAY_PRECISION, EXPONENT_NEGATIVE_LIMIT, EXPONENT_POSITIVE_LIMIT } from "./decimal";
+import {
+  Decimal,
+  DISPLAY_PRECISION,
+  EXPONENT_NEGATIVE_LIMIT,
+  EXPONENT_POSITIVE_LIMIT,
+} from "./decimal";
 
 export type Grouping = "none" | "space" | "comma";
 export type DecimalSeparator = "." | ",";

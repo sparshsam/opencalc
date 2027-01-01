@@ -79,7 +79,12 @@ export interface ReadResult<T> {
   repaired: boolean;
 }
 
-export function readJson<T>(store: KeyValueStore, key: string, parse: (raw: unknown) => { value: T; repaired: boolean }, fallback: T): ReadResult<T> {
+export function readJson<T>(
+  store: KeyValueStore,
+  key: string,
+  parse: (raw: unknown) => { value: T; repaired: boolean },
+  fallback: T,
+): ReadResult<T> {
   const raw = store.get(key);
   if (raw === null) return { value: fallback, repaired: false };
   let parsed: unknown;

@@ -4,7 +4,13 @@
  */
 import { Decimal } from "./decimal";
 import { CalcError } from "./errors";
-import { applyRepeat, evaluate, topLevelOperation, type EvalOptions, type RepeatOperation } from "./evaluate";
+import {
+  applyRepeat,
+  evaluate,
+  topLevelOperation,
+  type EvalOptions,
+  type RepeatOperation,
+} from "./evaluate";
 import { formatValue, type FormattedNumber, type FormatOptions } from "./format";
 import { lex, normalizeExpressionText } from "./lexer";
 import { parseTokens } from "./parser";
@@ -46,7 +52,10 @@ export function calculateTokens(tokens: readonly Token[], options: CalculateOpti
 }
 
 /** Tokenizes pasted or typed mathematical text. */
-export function tokenizeText(text: string, options: { decimalSeparator?: "." | ","; grouping?: "none" | "space" | "comma" } = {}): Token[] {
+export function tokenizeText(
+  text: string,
+  options: { decimalSeparator?: "." | ","; grouping?: "none" | "space" | "comma" } = {},
+): Token[] {
   return lex(normalizeExpressionText(text, options));
 }
 

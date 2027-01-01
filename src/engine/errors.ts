@@ -36,7 +36,6 @@ export const MESSAGES = {
   factorialDomain: "Factorial is defined only for whole numbers from 0 to 1000.",
   evenRootNegative: "An even root of a negative number is not a real number.",
   rootIndexZero: "A root index cannot be zero.",
-  negativeBaseFractionalExponent:
-    "A negative number cannot be raised to a fractional power.",
+  negativeBaseFractionalExponent: "A negative number cannot be raised to a fractional power.",
   exponentTooLarge: "This exponent produces a result that is too large.",
 } as const;

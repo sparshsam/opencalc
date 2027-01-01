@@ -5,13 +5,15 @@ const options: CalculateOptions = { angleUnit: "deg", grouping: "none", decimalS
 
 function value(expression: string, overrides: Partial<CalculateOptions> = {}): string {
   const outcome = calculateText(expression, { ...options, ...overrides });
-  if (!outcome.ok) throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
+  if (!outcome.ok)
+    throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
   return outcome.formatted.display;
 }
 
 function plain(expression: string, overrides: Partial<CalculateOptions> = {}): string {
   const outcome = calculateText(expression, { ...options, ...overrides });
-  if (!outcome.ok) throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
+  if (!outcome.ok)
+    throw new Error(`${expression} → ${outcome.error.code}: ${outcome.error.message}`);
   return outcome.formatted.plain;
 }
 
@@ -238,7 +240,9 @@ describe("formatting preferences", () => {
 
   it("uses a decimal comma when requested", () => {
     expect(value("1234.5", { decimalSeparator: "," })).toBe("1234,5");
-    expect(value("1234567.891", { decimalSeparator: ",", grouping: "space" })).toBe("1 234 567,891");
+    expect(value("1234567.891", { decimalSeparator: ",", grouping: "space" })).toBe(
+      "1 234 567,891",
+    );
   });
 
   it("uses a typographic minus sign", () => {
