@@ -260,7 +260,7 @@ export function SettingsPanel({
             <dt>Licence</dt>
             <dd>
               <a href={`${REPOSITORY}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">
-                MIT
+                GPL-3.0-only
               </a>
             </dd>
           </div>

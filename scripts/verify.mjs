@@ -137,7 +137,11 @@ assert.ok(!/url\(\s*["']?https?:/.test(css), "stylesheet references a remote res
 assert.ok(!/@import\s+url\(\s*["']?https?:/.test(css), "stylesheet imports a remote resource");
 
 const licences = read("dist/licenses.txt", "utf8");
-assert.ok(licences.includes("MIT License"), "licenses.txt must carry MIT text");
+assert.ok(
+  licences.includes("GNU GENERAL PUBLIC LICENSE"),
+  "licenses.txt must carry GPL-3.0-only text",
+);
+assert.ok(licences.includes("MIT License"), "licenses.txt must carry dependency MIT text");
 assert.ok(licences.includes("decimal.js"), "licenses.txt must include decimal.js");
 
 console.log("PWA inventory, metadata and bundle hygiene passed");

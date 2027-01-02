@@ -2,7 +2,7 @@
   "name": "opencalc",
   "version": "0.1.2",
   "private": true,
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "type": "module",
   "description": "OpenCalc by Kovina — a calm, precise, offline calculator.",
   "scripts": {
