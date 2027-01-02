@@ -95,8 +95,8 @@ Runs automatically at the end of `npm run check`. It asserts:
 - Service worker: version format `opencalc-v<version>-<hash>`, `skipWaiting` and
   `clients.claim`, every required file (including `/theme-init.js`) and every
   `.woff2`/`.js`/`.css` asset precached (20 files).
-- Bundle hygiene: no CDN references, no remote CSS URLs, no `eval(`, MIT + decimal.js
-  text in `licenses.txt`.
+- Bundle hygiene: no CDN references, no remote CSS URLs, no `eval(`, GPL-3.0-only +
+  dependency MIT + decimal.js text in `licenses.txt`.
 - **Simulated lifecycle in a VM**: install precaches without claiming; activate claims
   and deletes only old `opencalc-*` caches; cached shell serves `/` → `/index.html` and
   the manifest while offline; cross-origin, POST and unknown paths are not intercepted.

@@ -3,7 +3,7 @@
 **Mathematics, beautifully simplified.** OpenCalc is a free, open-source, private,
 local-first, offline-capable calculator for the web — iPhone home screen first. No
 accounts, analytics, advertising, telemetry, remote fonts, remote calculations or paid
-infrastructure. MIT licensed. Read the Kovina standards before work
+infrastructure. GPL-3.0-only licensed. Read the Kovina standards before work
 (`https://github.com/sparshsam/kovina/tree/main/standards`) and verify
 privacy/security/accessibility/brand/PWA/design requirements independently. **Keep this
 file byte-identical to `CLAUDE.md`.**
@@ -190,7 +190,7 @@ CI runs Chromium + Firefox + WebKit (`verify` was 112 passed / 2 expected skips 
 
 ## GitHub, deployment and security
 
-- Repository `https://github.com/sparshsam/opencalc`, default branch `main`, MIT.
+- Repository `https://github.com/sparshsam/opencalc`, default branch `main`, GPL-3.0-only.
 - CI `.github/workflows/ci.yml`, job **`verify`**: pinned checkout
   (`persist-credentials: false`), Node 24, `npm ci`, `npm run check`, Playwright browser
   install, `npm run e2e`, `npm audit --audit-level=moderate`; permissions
