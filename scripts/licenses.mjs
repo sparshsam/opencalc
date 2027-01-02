@@ -1,5 +1,5 @@
 /**
- * Builds public/licenses.txt from the MIT licence and the bundled packages.
+ * Builds public/licenses.txt from the GPL-3.0-only licence and the bundled packages.
  * Runs before dev and build (see package.json predev/prebuild).
  */
 import { existsSync, readFileSync as read, writeFileSync as write } from "node:fs";

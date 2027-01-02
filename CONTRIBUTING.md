@@ -56,4 +56,4 @@ this repository.
 
 ## Licence
 
-By contributing you agree your work is licensed under the repository's MIT licence.
+By contributing you agree your work is licensed under the repository's GPL-3.0-only licence.

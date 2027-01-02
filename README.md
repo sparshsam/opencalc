@@ -33,7 +33,7 @@
   &nbsp;
   <a href="https://github.com/sparshsam/opencalc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/sparshsam/opencalc/ci.yml?style=for-the-badge&label=verify"></a>
   &nbsp;
-  <a href="LICENSE"><img alt="MIT Licence" src="https://img.shields.io/badge/License-MIT-37ab48?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="GPL-3.0-only Licence" src="https://img.shields.io/badge/License-GPLv3-37ab48?style=for-the-badge"></a>
 </p>
 
 ---
@@ -101,7 +101,7 @@
 - Haptic feedback where the platform genuinely supports it; optional synthesised key sounds (off by default)
 - Angle unit, decimal separator, digit grouping
 - History persistence, reset preferences, clear offline cache
-- About: version, source, MIT licence, Kovina attribution, install guidance
+- About: version, source, GPL-3.0-only licence, Kovina attribution, install guidance
 
 ---
 
@@ -284,7 +284,13 @@ accessible and mathematically honest. Security reports go through
 
 ## Licence
 
-[MIT](LICENSE) © Sparsh Sam. Bundled third-party licences are in
+This project is licensed under the [GNU General Public License v3.0 only](https://www.gnu.org/licenses/gpl-3.0.html) (GPL-3.0-only). See [LICENSE](LICENSE), [NOTICE](NOTICE), and [TRADEMARKS.md](TRADEMARKS.md).
+
+Copyright © 2027 Sparsh Sam.
+
+Kovina, the Kovina wordmark, application icons, and official visual identities are trademarks and brand assets of Sparsh Sam, All Rights Reserved, and are not licensed under GPL-3.0-only. See [TRADEMARKS.md](TRADEMARKS.md).
+
+Bundled third-party licences are in
 [public/licenses.txt](public/licenses.txt) (including Geist / Geist Mono under the SIL
 Open Font License).
 
